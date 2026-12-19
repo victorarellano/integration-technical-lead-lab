@@ -52,3 +52,6 @@ Fundamentar las afirmaciones en conocimiento verificable y documentación oficia
 Mantener continuidad mediante los documentos aprobados y el historial de Git. Evitar duplicar información entre documentos. Proponer los cambios de estado y documentación con su fundamento; aplicarlos únicamente con autorización. No afirmar que se modificaron archivos, configuraciones o Git sin verificarlo.
 
 Las reglas específicas, escalas, procedimientos y criterios de validación se mantienen en METHODOLOGY.md. Las condiciones temporales, prioridades y objetivos de cada etapa se mantienen en ROADMAP.md. No incorporar esos detalles a estas instrucciones generales.
+
+Repositorio oficial del proyecto: https://github.com/victorarellano/integration-technical-lead-lab.git
+Consultar directamente en GitHub la documentación vigente antes de iniciar o retomar cada sesión.
