@@ -1,12 +1,12 @@
 # Integration Technical Lead Lab - Matriz de competencias
 
-**Corte:** 19 de diciembre de 2026 · Sesión 001 (preguntas 001–020).
+**Corte:** 19 de diciembre de 2026 · Sesiones 001 y 002 (preguntas 001–031; sesión 002 en curso).
 **Etapa:** 1 - Preparación entrevista Megacentro.
 **Estado:** evaluación diagnóstica inicial, M00 en curso.
 
 Fuentes: respuestas del participante registradas en INTERVIEW_PREPARATION.md, CV.md, JOB_DESCRIPTION.md, ROADMAP.md y METHODOLOGY.md. Las experiencias son declaradas por el participante o en el CV; no se han inspeccionado sistemas de producción. Las respuestas a escenarios no equivalen a validación práctica.
 
-## 1. Evaluación inicial
+## 1. Evaluación acumulada
 
 Niveles según METHODOLOGY.md: 0 sin conocimiento demostrado en evaluación; 1 conceptual básico; 2 comprensión y aplicación con asistencia; 3 aplicación autónoma; 4 diseño, evaluación y justificación de soluciones; 5 liderazgo, orientación y evaluación técnica de otros. Los niveles indicados son provisionales, limitados al alcance de las preguntas, no una certificación global. Cuando falta evidencia para asignar un nivel, se deja pendiente. No se utiliza nivel 0 para competencias no evaluadas.
 
@@ -19,21 +19,22 @@ Niveles según METHODOLOGY.md: 0 sin conocimiento demostrado en evaluación; 1 c
 | SAP BTP, CPI, iFlows (M04.03–06, 13) | Describió arquitectura, procesamiento programado, Request-Reply y gestión de fallos. | Q001–003, 007; experiencia Nissan, alcance exacto de ajustes de iFlows no confirmado. | Pendiente de nivel integral | Evitar atribuir configuración o implementación no confirmada. | Baja |
 | SAP CAP / HANA / OData (M04.12, M05.09) | Argumentó separación de responsabilidades y trazabilidad; justificó procedimientos almacenados por necesidades de stakeholders. | Q008–009; diseño e implementación declarados en Nissan. | 4 en discusión de decisiones | No asumir transacción global ni resultados no confirmados. | Baja |
 | SAP Cloud Connector (M04.08) | Identificó propósito y mapeo; necesitó refuerzo de conectividad y adaptador. | Q004–006; coordinación productiva, configuración delegada; práctica previa de laboratorio declarada. | 1 inicial demostrado (Q005); refuerzo con asistencia, sin reevaluación autónoma posterior | Validar en trial BTP cuando se recupere acceso (no antes de fines de enero de 2027). | Baja antes de entrevista; práctica diferida |
-| SAP S/4HANA e integración (M04.02, 09) | No evaluado. | Experiencia directa no acreditada; precisar alcance. | No evaluado | Fundamentos, mecanismos de integración, límites de experiencia. | Alta |
-| SAP Datasphere (M05.08) | No evaluado. | Sin experiencia declarada. | No evaluado | Propósito, relación con integración y arquitectura de datos. | Alta |
+| SAP S/4HANA e integración (M04.02, 09) | Identificó el ERP; justificó CPI como capa de abstracción, protección de invariantes, selección de REST/OData e IDoc, y preservación de contratos y rendimiento ante migración. Requirió refuerzo de BAPI, OData y aspectos operacionales. | Q021–026; escenarios conceptuales, sin experiencia directa con S/4HANA acreditada ni validación práctica. | 1 conceptual S/4HANA; 2 mecanismos de integración tras refuerzo; 4 limitado al razonamiento arquitectónico de Q026, con omisiones operacionales | Validar disponibilidad de interfaces por edición, comportamiento funcional, conectividad, pruebas y transición; práctica posterior. | Alta, refuerzo inmediato revisado |
+| SAP Datasphere (M05.08) | Identificó federación; justificó replicación diaria y sus trade-offs; relacionó semántica con OLAP; diferenció integración transaccional y analítica con asistencia; propuso adopción híbrida y comparación de costos, rendimiento y limitaciones (Q031, evaluación rectificada). | Q027–031; escenarios conceptuales y refuerzo guiado; sin experiencia práctica ni productiva acreditada. | 2 conceptual, con asistencia | Validación independiente de componentes y conectores; práctica posterior; cualquier reducción de costos debe demostrarse. | Alta, refuerzo inmediato revisado |
 | ETL/ELT y calidad de datos (M05.02–03) | Distinguió transformación y criterios de elección; propuso modelo canónico y deduplicación exacta/difusa. | Q015–016; experiencia ETL declarada. | 3 en resolución conceptual de escenarios | Fuentes autorizadas y reglas de resolución de inconsistencias. | Baja |
-| Power BI y arquitectura de datos (M05, M07) | Power BI no evaluado; ETL/ELT y calidad revisados por separado. | Sin desarrollo especializado de Power BI; coordinación de reportería y experiencia BI declaradas en CV. | No evaluado para Power BI | Reforzar componentes, modelado, relación con SAP y datos. | Alta |
+| Power BI y arquitectura de datos (M05, M07) | Power BI no evaluado; ETL/ELT y calidad revisados por separado; federación, replicación y semántica revisadas en contexto Datasphere (Q027–031). | Sin desarrollo especializado de Power BI; coordinación de reportería y experiencia BI declaradas en CV. | No evaluado para Power BI | Reforzar componentes, modelado, relación con SAP y datos. | Alta |
 | SQL Server y rendimiento (M06.03, 05–09) | Propuso diagnóstico por bloqueos, esperas y planes; alternativas de mitigación y ajuste. | Q017; experiencia profesional SQL Server declarada. | 4 en diseño de diagnóstico | Query Store y aplicación práctica posterior según necesidad. | Baja |
 | Seguridad de integración (M08.01–04) | Diferenció mTLS, JWT y OAuth 2.0 correctamente. | Q018; conocimientos conceptuales demostrados. | 1 conceptual demostrado; nivel superior pendiente de aplicación | Relacionar mecanismos en escenario práctico si corresponde. | Baja |
 | Observabilidad y continuidad (M09.03–05, 10) | Propuso Correlation ID y estrategia de gestión de incidente, recuperación y prevención. | Q013, Q019; experiencia operacional declarada. | 4 en escenario de incidente | Validación de consistencia y coordinación de responsables. | Baja |
 | API Management (M03.06, M04.10) | No evaluado. | Alcance de experiencia por confirmar. | No evaluado | Propósito, políticas, gateway y diferencias respecto a CPI. | Media |
 | Azure, CI/CD (M10.05–07) | No evaluado en sesión. | Uso y mantenimiento de CI/CD declarados; sin diseño de pipeline desde cero. Azure según CV. | No evaluado | Precisar responsabilidades y conocer alternativas de integración. | Media |
 | Liderazgo (M11.03–05, 08–11) | Explicó decisiones, delegación, comunicación y equilibrio deuda técnica/urgencia; propuso gestión de incidentes. | Q004, Q009, Q019–020; experiencia Nissan y liderazgo declarado en CV. | 4 en escenarios y justificación de decisiones | Formalizar riesgos, responsables, plazos y evidencias; no inferir nivel 5 global. | Baja |
-| Comunicación técnica (M12.02–05, 08) | Expuso contexto de negocio y fundamentos; mejoró síntesis en preguntas transversales. | Q001–020; evaluación textual, no verbal. | Pendiente de nivel integral | Practicar respuestas verbales breves y entrevista simulada. | Media transversal |
+| Comunicación técnica (M12.02–05, 08) | Expuso contexto de negocio y fundamentos; mejoró síntesis en preguntas transversales. | Q001–031; evaluación textual, no verbal. | Pendiente de nivel integral | Practicar respuestas verbales breves y entrevista simulada. | Media transversal |
 
 ## 2. Continuidad
 
 - Prioridades de aprendizaje aprobadas en ROADMAP.md, sección 4.2.
 - Mantener diagnóstico M00 en curso. No marcar módulos técnicos completados por las respuestas de esta sesión.
-- En sesión 002, dedicar el esfuerzo a brechas del cargo y evaluar antes de enseñar; no repetir contenidos dominados.
+- Sesión 002: bloques S/4HANA e integración y Datasphere cerrados para el alcance conceptual de entrevista, evaluación aprobada por el participante. Mantener estados revisados, sin acreditar dominio práctico. Q031: distinguir decisión gerencial ya definida de su implementación; se reconoce el análisis comparativo y la adopción híbrida propuestos por el participante.
+- Siguiente punto: Q032, diagnóstico de Power BI y arquitectura de datos. Evaluar antes de enseñar; no repetir contenidos dominados.
 - El refuerzo práctico de Cloud Connector queda diferido mientras no haya acceso al trial.

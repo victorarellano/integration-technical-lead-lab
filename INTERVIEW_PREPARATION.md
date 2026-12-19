@@ -517,3 +517,183 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 - Brechas: tecnologías específicas del cargo y las que figuran en SKILLS_MATRIX.md.
 - Próximo punto: sesión 002, revisión focalizada de S/4HANA e integración, SAP Datasphere, Power BI y arquitectura de datos; después API Management, Azure y CI/CD según tiempo y diagnóstico. Prioridades aprobadas en el cierre.
 - Mantener el formato de un único resumen de preparación y evitar detalles de implementación histórica innecesarios.
+
+---
+
+## Sesión 002 - Refuerzo de brechas técnicas
+
+- **Fecha:** 19 de diciembre de 2026.
+- **Etapa:** 1 - Preparación entrevista Megacentro.
+- **Estado:** en curso; bloques 1 y 2 cerrados y aprobados por el participante.
+- **Alcance de este registro:** Q021–031. Q032 planteada, pendiente de respuesta.
+- **Evidencia:** respuestas textuales y escenarios hipotéticos de esta sesión. Las respuestas sugeridas incorporan los refuerzos y no representan conocimiento autónomo adicional. No se realizaron laboratorios ni se acreditó experiencia productiva con S/4HANA o Datasphere. Las referencias SAP son puntos de consulta; no se verificaron en línea las particularidades de versiones, ediciones o conectores durante estos bloques.
+
+## 9. Bloque 1 - SAP S/4HANA y mecanismos de integración
+
+### 021 - Conocimiento previo de SAP S/4HANA
+
+**Roadmap:** M04.02.
+
+**Pregunta:** ¿Qué entiendes por SAP S/4HANA y qué función cumple dentro de una empresa?
+
+**Respuesta sugerida tras el refuerzo:**
+
+> S/4HANA es el ERP de nueva generación de SAP, diseñado para operar sobre SAP HANA. Integra procesos empresariales como finanzas, ventas, compras, inventario y logística. ECC es el ERP de la generación anterior, HANA es la plataforma de base de datos y BTP proporciona capacidades tecnológicas de integración, desarrollo, extensibilidad y datos.
+
+**Observación:** el participante identificó inicialmente S/4HANA como el ERP de SAP. Se reforzaron sus fundamentos y la distinción de productos. La experiencia con BTP, CPI, CAP y HANA no implica experiencia directa con S/4HANA.
+
+### 022 - Integración de comercio electrónico con SAP
+
+**Roadmap:** M04.02 · M04.09 · M01.03.
+
+**Pregunta:** Una empresa utiliza S/4HANA para inventario y ventas y una aplicación externa de comercio electrónico. Cada compra debe incorporarse al ERP. ¿Qué función cumpliría Integration Suite y por qué utilizarla en lugar de integrar directamente ambas aplicaciones?
+
+**Respuesta sugerida:**
+
+> Utilizaría CPI para mediar la consulta de disponibilidad y el registro del pedido en el ERP, centralizando las interfaces y desacoplando consumidores de detalles de implementación. El ERP ejecutaría las operaciones de negocio y sus validaciones. CPI asumiría la transformación, enrutamiento y coordinación de mensajes. Evaluaría también latencia, costos y dependencia operacional antes de optar por una capa intermedia.
+
+**Observación:** el participante identificó ambas operaciones y, al solicitarse la justificación, explicó centralización, abstracción y separación de responsabilidades. La abstracción reduce el impacto de cambios en el ERP, no garantiza que desaparezca. Una consulta de disponibilidad no garantiza reserva de inventario.
+
+### 023 - Conocimiento previo de mecanismos de integración
+
+**Roadmap:** M04.09.
+
+**Pregunta:** ¿Qué mecanismos conoces entre REST, OData, SOAP, IDoc, RFC y BAPI?
+
+**Respuesta del participante:** conocimiento somero de todos salvo BAPI.
+
+**Refuerzo:**
+
+| Mecanismo | Concepto |
+|---|---|
+| REST | Estilo arquitectónico de servicios. |
+| OData | Estándar para consulta y manipulación de datos de servicios RESTful mediante convenciones uniformes. |
+| SOAP | Protocolo de intercambio de mensajes XML. |
+| IDoc | Documento estructurado SAP; uso habitualmente asíncrono, con registros de control, datos y estado. |
+| RFC | Mecanismo SAP de invocación remota de módulos de función, con modalidades síncronas y asíncronas. |
+| BAPI | Interfaz estandarizada de negocio SAP; las BAPI clásicas se implementan mediante módulos de función habilitados para RFC. |
+
+RFC es el mecanismo de invocación y BAPI define una operación de negocio; no todo módulo RFC es una BAPI. Muchas BAPI de modificación requieren confirmación explícita de transacción (por ejemplo, BAPI_TRANSACTION_COMMIT), según su contrato y contexto de ejecución. Se revisaron ejemplos de pedidos, órdenes de compra y materiales. Para nuevas integraciones, verificar interfaces liberadas y disponibles en la edición y versión correspondiente de S/4HANA, considerando Clean Core. No se comprobó disponibilidad de las BAPI concretas por edición.
+
+### 024 - Protección de las reglas de negocio
+
+**Roadmap:** M04.09 · M02.02.
+
+**Pregunta:** ¿Qué riesgos introduce escribir directamente sobre las tablas de ventas de SAP HANA desde una aplicación externa, en lugar de utilizar una BAPI o una API de negocio?
+
+**Respuesta sugerida:**
+
+> Rompe la encapsulación de la lógica de negocio y puede eludir la protección de invariantes, validaciones, controles de autorización y auditoría. Puede generar inconsistencias entre módulos y acoplar la aplicación al modelo físico de datos, dificultando actualizaciones y mantenimiento.
+
+**Observación:** el participante reconoció el riesgo de romper reglas y reformuló correctamente con encapsulación e invariantes. Las reglas las aplica la lógica del ERP, no la interfaz por sí sola. Se relacionó con Beridian de manera conceptual.
+
+### 025 - Selección de mecanismos de integración
+
+**Roadmap:** M04.09 · M01.04–05.
+
+**Pregunta:** A) Consultar desde comercio electrónico disponibilidad de un producto con respuesta inmediata. B) Transferir durante la noche miles de pedidos hacia SAP, sin requerir respuesta funcional inmediata. Suponiendo que existen las interfaces necesarias, ¿qué mecanismos seleccionarías y por qué?
+
+**Respuesta sugerida:**
+
+> Para A usaría una API síncrona REST, eventualmente OData si está disponible. Para B evaluaría IDoc por su naturaleza documental y uso habitual asíncrono, considerando volumen, trazabilidad, recuperación y capacidades del ERP.
+
+**Observación:** el participante seleccionó REST/OData e IDoc correctamente. Se aclaró que OData es un estándar abierto, no está limitado al ecosistema SAP y utiliza convenciones RESTful como $filter, $select, $expand y $metadata; la capacidad concreta depende del servicio. La asincronía no obliga a utilizar IDoc.
+
+### 026 - Migración de ECC a S/4HANA
+
+**Roadmap:** M04.02 · M04.09 · M02.10 · M11.03–04.
+
+**Pregunta:** Una empresa migra de ECC a S/4HANA y tiene diez aplicaciones externas integradas mediante CPI con RFC, BAPI e IDoc. Como líder técnico, ¿qué revisarías antes de migrar para minimizar el impacto?
+
+**Respuesta sugerida:**
+
+> Inventariaría las interfaces y verificaría compatibilidad, disponibilidad y comportamiento funcional en S/4HANA. Procuraría preservar los contratos con las aplicaciones externas y concentrar ajustes en CPI cuando fuera viable. Compararía rendimiento antes y después, revisaría datos, endpoints, conectividad y credenciales, ejecutaría pruebas de regresión extremo a extremo y planificaría transición, recuperación de mensajes pendientes y reversión según corresponda.
+
+**Observación:** el participante identificó compatibilidad de BAPI, preservación de contratos, desacoplamiento por CPI y rendimiento. Se reforzó que el contrato intacto no garantiza comportamiento inalterado y se complementaron las dimensiones operacionales. No es evidencia de una migración real.
+
+### Cierre del bloque 1
+
+- M04.02 y M04.09: revisados para la entrevista, sin marcar completado integral.
+- Niveles provisionales aprobados: S/4HANA conceptual 1; mecanismos de integración 2 después de refuerzo asistido; razonamiento arquitectónico compatible con 4 en el escenario Q026, con omisiones operacionales.
+- Validación productiva y práctica pendientes.
+
+## 10. Bloque 2 - SAP Datasphere
+
+### 027 - Conocimiento previo de Datasphere
+
+**Roadmap:** M05.08.
+
+**Pregunta:** ¿Qué sabes actualmente de SAP Datasphere?
+
+**Respuesta sugerida tras el refuerzo:**
+
+> Es una solución de gestión, integración y modelamiento de datos en la nube orientada a su consumo analítico, que permite trabajar con fuentes SAP y no SAP mediante capacidades como federación, replicación, transformación y modelamiento semántico.
+
+**Observación:** el participante identificó correctamente la federación y la posibilidad de consolidar vistas de diversos orígenes. Se distinguieron consultas federadas sin copia persistente previa y replicación con almacenamiento local, relacionándolas con FDW de PostgreSQL y ETL tradicional como analogías conceptuales.
+
+### 028 - Federación frente a replicación
+
+**Roadmap:** M05.08 · M05.02 · M05.07.
+
+**Pregunta:** Un dashboard Power BI debe consolidar ventas de S/4HANA, clientes de PostgreSQL y cinco años de datos históricos; lo consultarán frecuentemente 100 usuarios y requiere una actualización diaria. ¿Utilizarías federación, replicación o ambas? ¿Por qué?
+
+**Respuesta sugerida:**
+
+> Preferiría replicación diaria, porque cumple la frecuencia requerida y desacopla las consultas analíticas de los sistemas operacionales. Programaría la extracción en periodos de menor carga y evaluaría cargas incrementales cuando sea viable. La replicación requiere almacenamiento y deja datos con cierto desfase; la vigencia depende de la ejecución exitosa de las cargas y su duración. El rendimiento y consumo de red deben medirse.
+
+**Observación:** el participante justificó correctamente la decisión por frecuencia, menor impacto esperado sobre producción, red y rendimiento, a cambio de almacenamiento y data staleness. Se precisó que la extracción sí genera carga sobre el origen y que las mejoras no están garantizadas sin medir.
+
+**Refuerzo de componentes:** Connections; Spaces; Data Integration Monitor; Data Builder y Business Builder; Catalog; Remote Tables y Local Tables; Replication Flows, Transformation Flows/Data Flows; vistas gráficas y SQL; Analytic Models. Se explicó su relación con una arquitectura de almacenamiento y transformación de datos. Los componentes se revisaron, pero su funcionamiento no fue validado independientemente ni en un entorno.
+
+### 029 - Capa semántica
+
+**Roadmap:** M05.08 · M07.04.
+
+**Pregunta:** ¿Qué entiendes por capa semántica de datos y qué beneficios aporta al consumo desde Power BI?
+
+**Respuesta sugerida:**
+
+> Es una capa de abstracción que representa los datos mediante conceptos de negocio, medidas, dimensiones, relaciones y reglas de cálculo compartidas. Facilita el consumo y la consistencia de indicadores sin exponer necesariamente el modelo físico. Un cubo OLAP es un ejemplo, pero no es la única implementación posible.
+
+**Observación:** el participante relacionó correctamente la capa semántica con conceptos de negocio y cubos OLAP. Se precisó que distintos consumidores pueden no conservar la misma semántica según el mecanismo de acceso; no se comprobó la conexión concreta entre Power BI y Datasphere.
+
+### 030 - Integración transaccional y analítica SAP
+
+**Roadmap:** M04.05 · M04.02 · M05.08 · M07.
+
+**Pregunta:** A) Registrar ventas de comercio electrónico en el ERP. B) Construir dashboards de ventas, inventario y rentabilidad de diferentes unidades. ¿Qué responsabilidad asignarías a S/4HANA, CPI, Datasphere y Power BI?
+
+**Respuesta sugerida:**
+
+> En A, CPI integra y media las operaciones, mientras S/4HANA ejecuta las validaciones y registra la venta. En B, Datasphere integra y modela los datos, y Power BI los consume para análisis y visualización. La estrategia de federación o replicación dependerá de vigencia, carga, rendimiento y capacidades de los orígenes.
+
+**Observación:** el participante identificó CPI y Datasphere inicialmente y, al solicitar completar responsabilidades, incorporó el ERP y Power BI. Se reforzó la separación de responsabilidades con asistencia.
+
+### 031 - Evaluación tecnológica y adopción de Datasphere
+
+**Roadmap:** M05.08 · M02.10 · M11.03–04 · M11.11.
+
+**Pregunta:** Una empresa dispone de DW sobre SQL Server, ETL y Power BI; incorpora S/4HANA y la gerencia propone contratar Datasphere. ¿Qué evaluarías antes de recomendarlo?
+
+**Complemento planteado durante el refuerzo:** si el DW actual satisface el negocio y tiene costos controlados, ¿qué responderías ante la propuesta de incorporar Datasphere por pertenecer al ecosistema SAP?
+
+**Respuesta sugerida, distinguiendo escenarios:**
+
+> Si la incorporación todavía está en evaluación, presentaría una comparación de las alternativas, incluyendo costos totales, rendimiento, conectividad, capacidades, limitaciones, mantenibilidad, riesgos y necesidad de nuevas competencias. Validaría aspectos críticos con pruebas de concepto y mediciones.
+>
+> Si la jefatura ya definió incorporar Datasphere, propondría una arquitectura híbrida y adopción progresiva para preservar la continuidad y adquirir experiencia. Evaluaría una migración posterior del DW de SQL Server con base en beneficios demostrables, evitando asumir ahorros sin comparar costos totales y riesgos.
+
+**Observación y rectificación aprobada:** el participante interpretó la incorporación como una decisión ya tomada por la jefatura. Propuso una arquitectura híbrida, adquirir experiencia y eventualmente migrar el DW con objetivo de reducir costos. En la discusión posterior distinguió explícitamente la responsabilidad del líder técnico: entregar un cuadro comparativo de herramientas, costos, rendimiento y limitaciones para informar a la gerencia. El asistente reconoció la ambigüedad del escenario y retiró la observación de falta de justificación bajo la premisa del participante. La estrategia, gestión de riesgos y análisis comparativo fueron reconocidos como correctos; el posible ahorro permanece sujeto a validación. No se realizó una comparación económica ni prueba de rendimiento real.
+
+### Cierre del bloque 2
+
+- M05.08 revisado; nivel conceptual provisional 2 (con asistencia), aprobado.
+- Comprensión demostrada de federación, replicación y sus trade-offs, propósito, semántica y separación de integración transaccional y analítica. Razonamiento asistido sobre adopción híbrida y análisis comparativo.
+- Componentes, conectores y aplicación práctica pendientes de validación independiente; sin experiencia práctica ni productiva acreditada.
+- Referencias de consulta: [SAP Help Portal](https://help.sap.com/), [SAP Business Accelerator Hub](https://api.sap.com/), [SAP Datasphere](https://help.sap.com/docs/SAP_DATASPHERE) y [OData](https://www.odata.org/documentation/).
+
+## 11. Continuidad de sesión 002
+
+Bloques 1 y 2 cerrados con aprobación del participante. La sesión 002 continúa abierta. No se midió el tiempo efectivo; consultar ROADMAP.md para las estimaciones de actividades pendientes y SKILLS_MATRIX.md para niveles y límites.
+
+**Siguiente punto — Q032 (M05, M07):** ¿Qué conocimientos y experiencia tienes actualmente con Power BI? Distinguir implementación personal, supervisión técnica y conocimiento conceptual. Pregunta planteada, todavía sin respuesta; no se inició el refuerzo del bloque 3.

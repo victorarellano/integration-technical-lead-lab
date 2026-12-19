@@ -27,7 +27,7 @@ Los cambios de estado requieren evidencia y aprobación del participante. El det
 - Entrevista: 21 de diciembre de 2026, 16:30 horas.
 - Objetivo: repasar y defender competencias declaradas en el CV, recuperar experiencias reales, reforzar brechas de mayor impacto y practicar comunicación técnica.
 - Alcance: preparación focalizada para Líder Técnico de Integraciones; no certificación ni formación desde cero como arquitecto.
-- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesión 001 cerrada; 20 preguntas trabajadas).
+- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesión 001 cerrada; sesión 002 en curso; preguntas 001–031 trabajadas).
 
 ### Etapa 2 - Consolidación de competencias y deudas técnicas
 
@@ -76,6 +76,22 @@ Los tiempos corresponden a estudio efectivo, sin descansos, distribuido en bloqu
 
 En los temas desconocidos, realizar una comprobación breve del conocimiento previo, luego enseñar qué es la tecnología, qué problema resuelve, sus componentes principales, cuándo se utiliza (escenarios empresariales), su relación con herramientas conocidas y cómo explicarla en la entrevista; cerrar con una pregunta de comprensión. El objetivo inmediato es conocimiento conceptual y capacidad de argumentación honesta, no especialización ni validación productiva.
 
+
+#### Corte de avance — Sesión 002 (19 de diciembre)
+
+Los dos primeros bloques se cerraron con aprobación del participante para el alcance conceptual de la entrevista. No se realizó validación práctica ni se midió la duración efectiva. Se conserva la distribución aprobada como referencia histórica.
+
+| Día | Tema / actividad pendiente | Tiempo estimado según plan aprobado |
+|---|---|---:|
+| Sábado 19 | Power BI y arquitectura de datos (M05, M07), desde Q032 | 90 min |
+| Domingo 20 | API Management (M03.06, M04.10) | 45 min |
+| Domingo 20 | Azure y CI/CD (M10.05–07) | 60 min |
+| Domingo 20 | Investigación de Megacentro (M13.01) | 30 min |
+| Domingo 20 | Simulación de entrevista (M13.05–08) | 90 min |
+| Lunes 21 | Repaso final y preparación de preguntas (M13.09–10) | 45 min |
+| | **Total estimado de actividades pendientes** | **6 h** |
+
+El total es la suma de las estimaciones de las tareas pendientes (8 h 30 min menos 90 min y 60 min asignados a los bloques ya revisados), no una medición de tiempo transcurrido ni una obligación de completar toda la jornada. Se mantienen descansos y el límite de 30 minutos por tramo guiado. No se modifica la planificación de días ni se inicia un tema adicional sin aprobación.
 
 ### 4.2. Prioridades de entrenamiento
 
@@ -150,10 +166,12 @@ Estado: 🟨 En curso
 
 **Sesión 001:** cerrada, preguntas 001–020. Se evaluaron experiencias de Nissan, integración empresarial, arquitectura, datos, rendimiento, seguridad, continuidad operacional y liderazgo; se reforzó Cloud Connector y coreografía. La evidencia se registra en SKILLS_MATRIX.md e INTERVIEW_PREPARATION.md. Diagnóstico y validaciones prácticas aún pendientes; los módulos técnicos no se marcan completados por esta revisión conceptual.
 
-M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próxima sesión: S/4HANA, Datasphere y Power BI/arquitectura de datos, ajustando el alcance al tiempo disponible.
+**Sesión 002:** en curso. Bloque 1 (Q021–026) y bloque 2 (Q027–031) cerrados con aprobación del participante: S/4HANA y mecanismos de integración; SAP Datasphere. Resultados conceptuales, sin validación práctica. La rectificación acordada de Q031 distingue la decisión estratégica de incorporar una tecnología del diseño técnico para adoptarla, incluyendo el análisis comparativo que corresponde al líder técnico.
+
+M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: bloque 3, Power BI y arquitectura de datos (Q032, diagnóstico de conocimiento y experiencia aún sin respuesta).
 
 - [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: caso Nissan (Q001–004, Q008–009).
-- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–020; brechas del cargo pendientes.
+- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–031; S/4HANA e integración y Datasphere revisados conceptualmente; otras brechas pendientes.
 - [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual realizada; práctica verbal y simulación pendientes.
 - [ ] M00.04 - Identificación de fortalezas y brechas. — 🟨 Fortalezas y brechas iniciales registradas; diagnóstico no finalizado.
 - [x] M00.05 - Priorización del aprendizaje. — ✅ Priorización inmediata aprobada y registrada en §4.2; se revisará al completar el diagnóstico.
@@ -205,14 +223,14 @@ Estado: 🟨 En curso
 Estado: 🟨 En curso
 
 - [ ] M04.01 - Ecosistema SAP y sistemas ERP.
-- [ ] M04.02 - SAP S/4HANA.
+- [ ] M04.02 - SAP S/4HANA. — 🟦 Propósito y relación con ECC, HANA y BTP revisados (Q021–022); sin experiencia productiva acreditada.
 - [ ] M04.03 - SAP Business Technology Platform (BTP). — 🟨 BTP en contexto Nissan y conectividad; alcance parcial (Q001–006).
 - [ ] M04.04 - SAP Integration Suite. — 🟨 Integration Suite y criterios de uso revisados (Q002–003, Q010).
 - [ ] M04.05 - Cloud Integration (CPI). — 🟨 CPI en integración por archivos y tratamiento de fallos (Q002–003, Q007).
 - [ ] M04.06 - Integration Flows (iFlows). — 🟨 iFlows programados y Request-Reply descritos (Q002, Q007, Q012).
 - [ ] M04.07 - Adaptadores y protocolos. — 🟨 FTP/SFTP y adaptador revisados (Q002, Q006); práctica pendiente.
 - [ ] M04.08 - SAP Cloud Connector. — 🔁 Fundamentos y procedimiento reforzados (Q004–006); comprensión declarada, práctica bloqueada hasta recuperar trial BTP.
-- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟨 OData en Nissan revisado (Q002, Q008); IDoc, RFC y otros mecanismos pendientes.
+- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟦 REST, OData, SOAP, IDoc, RFC y BAPI revisados; selección de mecanismos y escenario de migración ECC a S/4HANA (Q023–026); práctica y compatibilidad por edición pendientes de validar.
 - [ ] M04.10 - SAP API Management.
 - [ ] M04.11 - Clean Core y extensibilidad.
 - [ ] M04.12 - SAP CAP y aplicaciones externas. — 🟦 CAP como capa de servicios y coordinación revisado (Q008–009).
@@ -230,7 +248,7 @@ Estado: 🟨 En curso
 - [ ] M05.05 - Procesamiento batch y streaming. — 🟨 Batch discutido en Nissan; streaming pendiente (Q002–003).
 - [ ] M05.06 - Change Data Capture (CDC).
 - [ ] M05.07 - Data Warehouse y Data Lake.
-- [ ] M05.08 - SAP Datasphere.
+- [ ] M05.08 - SAP Datasphere. — 🟦 Federación, replicación, componentes, semántica y alternativas de arquitectura revisadas (Q027–031); validación independiente de componentes y práctica pendientes.
 - [ ] M05.09 - Trazabilidad y reconciliación de datos. — 🟨 Registro de cargas y reconciliación ante fallos discutidos (Q007–008, Q012).
 
 ### M06 - SQL Server y T-SQL
@@ -341,7 +359,7 @@ Estado: 🟨 En curso
 - [ ] M13.04 - Preparación de presentación profesional.
 - [ ] M13.05 - Simulación de entrevista de selección.
 - [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas de entrevista realizadas en diagnóstico; simulación final pendiente.
-- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020).
+- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031).
 - [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación preliminar técnica y textual registrada; evaluación final pendiente.
 - [ ] M13.09 - Preparación de preguntas al entrevistador.
 - [ ] M13.10 - Revisión final.
