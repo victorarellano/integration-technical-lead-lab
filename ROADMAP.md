@@ -53,6 +53,30 @@ El participante estima duplicar los tiempos base para trabajar con conciencia. L
 
 No exigir completar módulos enteros antes de la entrevista. Evitar laboratorios extensos, repasos de materias ya dominadas y documentación sin valor inmediato. Evaluar primero; reforzar solo lo necesario.
 
+#### Plan restante aprobado después de la sesión 001 (19 de diciembre)
+
+El diagnóstico del viernes/sábado tomó más tiempo que la estimación inicial, según el participante. La duración efectiva no fue medida; no se calcula un total consumido. Esta distribución **reemplaza la estimación restante anterior**, conserva la planificación inicial como referencia y no constituye una garantía de duración.
+
+| Día | Tema / actividad | Tiempo estimado |
+|---|---|---:|
+| Sábado 19 | SAP S/4HANA y mecanismos de integración (M04.02, M04.09) | 90 min |
+| Sábado 19 | SAP Datasphere (M05.08) | 60 min |
+| Sábado 19 | Power BI y arquitectura de datos (M05, M07) | 90 min |
+| | **Subtotal sábado** | **4 h** |
+| Domingo 20 | API Management (M03.06, M04.10) | 45 min |
+| Domingo 20 | Azure y CI/CD (M10.05–07) | 60 min |
+| Domingo 20 | Investigación de Megacentro (M13.01) | 30 min |
+| Domingo 20 | Simulación de entrevista (M13.05–08) | 90 min |
+| | **Subtotal domingo** | **3 h 45 min** |
+| Lunes 21 | Repaso final y preparación de preguntas (M13.09–10) | 45 min |
+| | **Total restante estimado** | **8 h 30 min** |
+| Lunes 21 | Entrevista Megacentro | 16:30 |
+
+Los tiempos corresponden a estudio efectivo, sin descansos, distribuido en bloques guiados de hasta 30 minutos. No se exige terminar un tema por cumplir una cuota de tiempo: ante desviaciones, acotar o aplazar puntos secundarios (API Management, Azure y CI/CD) con aprobación del participante, manteniendo los temas prioritarios, la simulación y el descanso. Revisar disponibilidad y ajustar el alcance al cerrar cada bloque. No acumular tareas incumplidas ni extender la jornada por obligación.
+
+En los temas desconocidos, realizar una comprobación breve del conocimiento previo, luego enseñar qué es la tecnología, qué problema resuelve, sus componentes principales, cuándo se utiliza (escenarios empresariales), su relación con herramientas conocidas y cómo explicarla en la entrevista; cerrar con una pregunta de comprensión. El objetivo inmediato es conocimiento conceptual y capacidad de argumentación honesta, no especialización ni validación productiva.
+
+
 ### 4.2. Prioridades de entrenamiento
 
 | Prioridad | Actividad |
@@ -118,52 +142,54 @@ El resultado esperado es poder explicar las competencias relevantes, narrar expe
 
 Los estados se actualizan únicamente con evidencia y aprobación del participante. Se seleccionarán únicamente los subtemas necesarios para la Etapa 1; el resto queda como itinerario de consolidación.
 
+**Seguimiento de subtemas:** los elementos sin estado anotado continúan ⬜ Pendiente; 🟨 En curso indica que se abordó una parte; 🟦 Revisado registra comprensión conceptual o revisión realizada, con validación integral pendiente; 🔁 Reforzar identifica una brecha específica. El checkbox se marca solo al completar el objetivo definido. Las referencias Q corresponden a INTERVIEW_PREPARATION.md; la evaluación y sus límites se detallan en SKILLS_MATRIX.md. Una revisión no implica dominio productivo ni obliga a repetir el tema antes de la entrevista.
+
 ### M00 - Diagnóstico de competencias
 
 Estado: 🟨 En curso
 
 **Sesión 001:** cerrada, preguntas 001–020. Se evaluaron experiencias de Nissan, integración empresarial, arquitectura, datos, rendimiento, seguridad, continuidad operacional y liderazgo; se reforzó Cloud Connector y coreografía. La evidencia se registra en SKILLS_MATRIX.md e INTERVIEW_PREPARATION.md. Diagnóstico y validaciones prácticas aún pendientes; los módulos técnicos no se marcan completados por esta revisión conceptual.
 
-M00.01–M00.04: avance parcial. M00.05: prioridades inmediatas aprobadas, a revisar al completar el diagnóstico. Próxima sesión: S/4HANA, Datasphere y Power BI/arquitectura de datos, ajustando el alcance al tiempo disponible.
+M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próxima sesión: S/4HANA, Datasphere y Power BI/arquitectura de datos, ajustando el alcance al tiempo disponible.
 
-- [ ] M00.01 - Evaluación de experiencia profesional.
-- [ ] M00.02 - Evaluación de conocimientos técnicos.
-- [ ] M00.03 - Evaluación de comunicación técnica.
-- [ ] M00.04 - Identificación de fortalezas y brechas.
-- [ ] M00.05 - Priorización del aprendizaje.
+- [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: caso Nissan (Q001–004, Q008–009).
+- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–020; brechas del cargo pendientes.
+- [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual realizada; práctica verbal y simulación pendientes.
+- [ ] M00.04 - Identificación de fortalezas y brechas. — 🟨 Fortalezas y brechas iniciales registradas; diagnóstico no finalizado.
+- [x] M00.05 - Priorización del aprendizaje. — ✅ Priorización inmediata aprobada y registrada en §4.2; se revisará al completar el diagnóstico.
 
 ### M01 - Integración de sistemas empresariales
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M01.01 - Fundamentos de integración empresarial.
-- [ ] M01.02 - Integración punto a punto.
-- [ ] M01.03 - ESB, middleware e iPaaS.
-- [ ] M01.04 - Integración síncrona y asíncrona.
-- [ ] M01.05 - Enterprise Integration Patterns (EIP).
-- [ ] M01.06 - Orquestación y coreografía.
-- [ ] M01.07 - Idempotencia, reintentos y duplicidad.
-- [ ] M01.08 - Consistencia de datos entre sistemas.
-- [ ] M01.09 - Evaluación de escenarios de integración.
+- [ ] M01.01 - Fundamentos de integración empresarial. — 🟦 Revisado en contexto del caso Nissan y escenarios (Q001–003, Q010).
+- [ ] M01.02 - Integración punto a punto. — 🟦 Comparación conceptual revisada (Q010).
+- [ ] M01.03 - ESB, middleware e iPaaS. — 🟨 Selección de iPaaS revisada; ESB y otros criterios por completar (Q010).
+- [ ] M01.04 - Integración síncrona y asíncrona. — 🟦 Diferencias y ejemplos demostrados (Q011).
+- [ ] M01.05 - Enterprise Integration Patterns (EIP). — 🟨 Request-Reply y tratamiento de errores revisados; otros EIP pendientes (Q007, Q012–013).
+- [ ] M01.06 - Orquestación y coreografía. — 🟦 Refuerzo conceptual y validación de comprensión asistida (Q013).
+- [ ] M01.07 - Idempotencia, reintentos y duplicidad. — 🟦 Alternativas de idempotencia y riesgos de reintento revisados (Q011–012).
+- [ ] M01.08 - Consistencia de datos entre sistemas. — 🟨 Consistencia y límites transaccionales revisados parcialmente (Q007, Q012, Q014); mecanismo original no confirmado.
+- [ ] M01.09 - Evaluación de escenarios de integración. — 🟦 Escenarios de selección, idempotencia y calidad de datos (Q010–012, Q016).
 
 ### M02 - Arquitectura de soluciones
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M02.01 - Requerimientos funcionales y no funcionales.
-- [ ] M02.02 - Atributos de calidad.
-- [ ] M02.03 - Estilos y patrones arquitectónicos.
-- [ ] M02.04 - Arquitectura monolítica y modular.
-- [ ] M02.05 - Arquitectura de microservicios.
-- [ ] M02.06 - Arquitectura orientada a eventos.
-- [ ] M02.07 - Escalabilidad y mantenibilidad.
+- [ ] M02.01 - Requerimientos funcionales y no funcionales. — 🟨 Requerimientos y restricciones del caso Nissan discutidos (Q001–003).
+- [ ] M02.02 - Atributos de calidad. — 🟨 Mantenibilidad, seguridad, escalabilidad y resiliencia discutidas (Q003, Q014, Q020).
+- [ ] M02.03 - Estilos y patrones arquitectónicos. — 🟨 Patrones y estilos de integración discutidos; cobertura parcial (Q010, Q013–014).
+- [ ] M02.04 - Arquitectura monolítica y modular. — 🟦 Comparación con microservicios y modularidad (Q014).
+- [ ] M02.05 - Arquitectura de microservicios. — 🟦 Fundamentos y trade-offs (Q014); práctica no validada.
+- [ ] M02.06 - Arquitectura orientada a eventos. — 🟦 Coreografía y eventos revisados conceptualmente (Q013–014).
+- [ ] M02.07 - Escalabilidad y mantenibilidad. — 🟦 Escalabilidad, mantenibilidad y complejidad operacional (Q014, Q020).
 - [ ] M02.08 - Documentación arquitectónica y modelo C4.
 - [ ] M02.09 - Architecture Decision Records (ADR).
-- [ ] M02.10 - Evaluación de alternativas y trade-offs.
+- [ ] M02.10 - Evaluación de alternativas y trade-offs. — 🟦 Decisiones y trade-offs argumentados (Q003, Q008–010, Q014).
 
 ### M03 - APIs y servicios
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
 - [ ] M03.01 - APIs REST.
 - [ ] M03.02 - Servicios SOAP y WSDL.
@@ -171,55 +197,55 @@ Estado: ⬜ Pendiente
 - [ ] M03.04 - OpenAPI y documentación.
 - [ ] M03.05 - Versionamiento y compatibilidad.
 - [ ] M03.06 - API Gateway y API Management.
-- [ ] M03.07 - Manejo de errores y resiliencia.
+- [ ] M03.07 - Manejo de errores y resiliencia. — 🟦 Tratamiento de errores y resiliencia revisados en escenarios (Q007, Q012, Q014, Q019).
 - [ ] M03.08 - Pruebas de integración y contratos.
 
 ### M04 - Integración con plataformas SAP
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
 - [ ] M04.01 - Ecosistema SAP y sistemas ERP.
 - [ ] M04.02 - SAP S/4HANA.
-- [ ] M04.03 - SAP Business Technology Platform (BTP).
-- [ ] M04.04 - SAP Integration Suite.
-- [ ] M04.05 - Cloud Integration (CPI).
-- [ ] M04.06 - Integration Flows (iFlows).
-- [ ] M04.07 - Adaptadores y protocolos.
-- [ ] M04.08 - SAP Cloud Connector.
-- [ ] M04.09 - APIs, OData, IDoc y RFC.
+- [ ] M04.03 - SAP Business Technology Platform (BTP). — 🟨 BTP en contexto Nissan y conectividad; alcance parcial (Q001–006).
+- [ ] M04.04 - SAP Integration Suite. — 🟨 Integration Suite y criterios de uso revisados (Q002–003, Q010).
+- [ ] M04.05 - Cloud Integration (CPI). — 🟨 CPI en integración por archivos y tratamiento de fallos (Q002–003, Q007).
+- [ ] M04.06 - Integration Flows (iFlows). — 🟨 iFlows programados y Request-Reply descritos (Q002, Q007, Q012).
+- [ ] M04.07 - Adaptadores y protocolos. — 🟨 FTP/SFTP y adaptador revisados (Q002, Q006); práctica pendiente.
+- [ ] M04.08 - SAP Cloud Connector. — 🔁 Fundamentos y procedimiento reforzados (Q004–006); comprensión declarada, práctica bloqueada hasta recuperar trial BTP.
+- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟨 OData en Nissan revisado (Q002, Q008); IDoc, RFC y otros mecanismos pendientes.
 - [ ] M04.10 - SAP API Management.
 - [ ] M04.11 - Clean Core y extensibilidad.
-- [ ] M04.12 - SAP CAP y aplicaciones externas.
-- [ ] M04.13 - Monitoreo y gestión de errores.
-- [ ] M04.14 - Escenarios de integración SAP y no SAP.
+- [ ] M04.12 - SAP CAP y aplicaciones externas. — 🟦 CAP como capa de servicios y coordinación revisado (Q008–009).
+- [ ] M04.13 - Monitoreo y gestión de errores. — 🟦 Exception Subprocess y notificación al operador (Q007); recuperación exacta no confirmada.
+- [ ] M04.14 - Escenarios de integración SAP y no SAP. — 🟦 Caso Nissan y escenarios de integración (Q001–012).
 
 ### M05 - Integración y arquitectura de datos
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M05.01 - Fundamentos de integración de datos.
-- [ ] M05.02 - Procesos ETL y ELT.
-- [ ] M05.03 - Transformación y calidad de datos.
+- [ ] M05.01 - Fundamentos de integración de datos. — 🟦 Centralización e integración de datos explicadas (Q001–002, Q015–016).
+- [ ] M05.02 - Procesos ETL y ELT. — 🟦 Distinción ETL/ELT y criterios demostrados (Q015).
+- [ ] M05.03 - Transformación y calidad de datos. — 🟦 Modelo canónico, deduplicación y calidad revisados (Q016).
 - [ ] M05.04 - Migración de datos.
-- [ ] M05.05 - Procesamiento batch y streaming.
+- [ ] M05.05 - Procesamiento batch y streaming. — 🟨 Batch discutido en Nissan; streaming pendiente (Q002–003).
 - [ ] M05.06 - Change Data Capture (CDC).
 - [ ] M05.07 - Data Warehouse y Data Lake.
 - [ ] M05.08 - SAP Datasphere.
-- [ ] M05.09 - Trazabilidad y reconciliación de datos.
+- [ ] M05.09 - Trazabilidad y reconciliación de datos. — 🟨 Registro de cargas y reconciliación ante fallos discutidos (Q007–008, Q012).
 
 ### M06 - SQL Server y T-SQL
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
 - [ ] M06.01 - Modelamiento relacional.
 - [ ] M06.02 - Consultas complejas.
-- [ ] M06.03 - Procedimientos almacenados.
-- [ ] M06.04 - Transacciones y niveles de aislamiento.
-- [ ] M06.05 - Índices y estadísticas.
-- [ ] M06.06 - Planes de ejecución.
-- [ ] M06.07 - Optimización de consultas.
-- [ ] M06.08 - Bloqueos y deadlocks.
-- [ ] M06.09 - Diagnóstico de problemas de rendimiento.
+- [ ] M06.03 - Procedimientos almacenados. — 🟨 Procedimientos almacenados en diagnóstico de rendimiento (Q017).
+- [ ] M06.04 - Transacciones y niveles de aislamiento. — 🟨 Consistencia transaccional discutida; niveles de aislamiento pendientes (Q007, Q012).
+- [ ] M06.05 - Índices y estadísticas. — 🟦 Índices y estadísticas como alternativas de resolución (Q017).
+- [ ] M06.06 - Planes de ejecución. — 🟦 Planes de ejecución y Query Store revisados (Q017).
+- [ ] M06.07 - Optimización de consultas. — 🟦 Criterios de optimización de consultas e índices (Q017).
+- [ ] M06.08 - Bloqueos y deadlocks. — 🟨 Bloqueos considerados en diagnóstico; deadlocks pendientes (Q017).
+- [ ] M06.09 - Diagnóstico de problemas de rendimiento. — 🟦 Estrategia de diagnóstico de rendimiento demostrada en escenario (Q017).
 
 ### M07 - Power BI y modelamiento analítico
 
@@ -235,31 +261,31 @@ Estado: ⬜ Pendiente
 
 ### M08 - Seguridad de integraciones
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M08.01 - Autenticación y autorización.
-- [ ] M08.02 - OAuth 2.0 y OpenID Connect.
-- [ ] M08.03 - JWT.
-- [ ] M08.04 - TLS y mTLS.
-- [ ] M08.05 - Certificados digitales.
+- [ ] M08.01 - Autenticación y autorización. — 🟦 Distinción autenticación/autorización (Q018).
+- [ ] M08.02 - OAuth 2.0 y OpenID Connect. — 🟨 OAuth 2.0 revisado; OpenID Connect pendiente (Q018).
+- [ ] M08.03 - JWT. — 🟦 Formato y propósito de JWT revisados (Q018).
+- [ ] M08.04 - TLS y mTLS. — 🟦 mTLS, cifrado y autenticación mutua revisados (Q005, Q018).
+- [ ] M08.05 - Certificados digitales. — 🟨 Certificados en mTLS discutidos (Q018).
 - [ ] M08.06 - Gestión de secretos.
 - [ ] M08.07 - Seguridad de APIs.
 - [ ] M08.08 - Auditoría y trazabilidad.
 
 ### M09 - Observabilidad y continuidad operacional
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M09.01 - Logging estructurado.
-- [ ] M09.02 - Métricas y monitoreo.
-- [ ] M09.03 - Trazabilidad distribuida.
-- [ ] M09.04 - Correlation ID.
-- [ ] M09.05 - Alertas y gestión de incidentes.
+- [ ] M09.01 - Logging estructurado. — 🟨 Logs estructurados como refuerzo (Q013, Q019).
+- [ ] M09.02 - Métricas y monitoreo. — 🟨 Monitoreo y logs en incidentes (Q019); métricas por profundizar.
+- [ ] M09.03 - Trazabilidad distribuida. — 🟦 Dificultad de trazabilidad distribuida identificada (Q013).
+- [ ] M09.04 - Correlation ID. — 🟦 Correlation ID identificado autónomamente después del refuerzo (Q013).
+- [ ] M09.05 - Alertas y gestión de incidentes. — 🟦 Estrategia de comunicación, mitigación y recuperación (Q019).
 - [ ] M09.06 - SLA, SLI y SLO.
 - [ ] M09.07 - Alta disponibilidad.
 - [ ] M09.08 - Recuperación ante desastres.
 - [ ] M09.09 - RTO y RPO.
-- [ ] M09.10 - Diagnóstico de fallas de integración.
+- [ ] M09.10 - Diagnóstico de fallas de integración. — 🟦 Diagnóstico y corrección de fallos discutidos (Q007, Q019).
 
 ### M10 - Desarrollo, infraestructura y automatización
 
@@ -277,46 +303,46 @@ Estado: ⬜ Pendiente
 
 ### M11 - Liderazgo técnico
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
-- [ ] M11.01 - Responsabilidades del líder técnico.
-- [ ] M11.02 - Levantamiento de requerimientos.
-- [ ] M11.03 - Diseño y planificación de soluciones.
-- [ ] M11.04 - Estimación y gestión de riesgos técnicos.
-- [ ] M11.05 - Coordinación de equipos de desarrollo.
-- [ ] M11.06 - Coordinación y evaluación de proveedores.
+- [ ] M11.01 - Responsabilidades del líder técnico. — 🟨 Autonomía y responsabilidades técnicas descritas (Q001, Q004, Q009).
+- [ ] M11.02 - Levantamiento de requerimientos. — 🟨 Interpretación de requerimientos funcionales (Q001–002).
+- [ ] M11.03 - Diseño y planificación de soluciones. — 🟦 Diseño de soluciones y decisiones explicadas (Q002–003, Q008–009).
+- [ ] M11.04 - Estimación y gestión de riesgos técnicos. — 🟨 Riesgos y mitigación de urgencias discutidos; estimación pendiente (Q019–020).
+- [ ] M11.05 - Coordinación de equipos de desarrollo. — 🟨 Comunicación de decisiones al equipo (Q009).
+- [ ] M11.06 - Coordinación y evaluación de proveedores. — 🟨 Coordinación de configuración Cloud Connector por tercero (Q004).
 - [ ] M11.07 - Estándares y gobierno técnico.
-- [ ] M11.08 - Gestión de deuda técnica.
-- [ ] M11.09 - Resolución de incidentes.
-- [ ] M11.10 - Comunicación con áreas de negocio.
-- [ ] M11.11 - Toma de decisiones técnicas.
+- [ ] M11.08 - Gestión de deuda técnica. — 🟦 Gestión de deuda técnica en escenario (Q020).
+- [ ] M11.09 - Resolución de incidentes. — 🟦 Gestión de incidentes discutida (Q019).
+- [ ] M11.10 - Comunicación con áreas de negocio. — 🟦 Comunicación y alineamiento con stakeholders (Q009, Q019–020).
+- [ ] M11.11 - Toma de decisiones técnicas. — 🟦 Justificación de decisiones técnicas (Q003, Q008–010, Q014).
 
 ### M12 - Comunicación técnica y profesional
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
 - [ ] M12.01 - Presentación profesional.
-- [ ] M12.02 - Estructuración de respuestas.
-- [ ] M12.03 - Capacidad de síntesis.
-- [ ] M12.04 - Explicación de conceptos técnicos.
-- [ ] M12.05 - Argumentación de decisiones.
+- [ ] M12.02 - Estructuración de respuestas. — 🟨 Estructura de respuestas técnicas evaluada en texto (Q001–020).
+- [ ] M12.03 - Capacidad de síntesis. — 🟨 Mejora de síntesis durante preguntas transversales (Q010–020).
+- [ ] M12.04 - Explicación de conceptos técnicos. — 🟦 Explicación de fundamentos técnicos en texto (Q010–020).
+- [ ] M12.05 - Argumentación de decisiones. — 🟦 Argumentación técnica en escenarios (Q003, Q009–010, Q014, Q020).
 - [ ] M12.06 - Comunicación con interlocutores no técnicos.
-- [ ] M12.07 - Manejo de preguntas desconocidas.
-- [ ] M12.08 - Exposición de experiencias profesionales.
+- [ ] M12.07 - Manejo de preguntas desconocidas. — 🟨 Reconocimiento de límites y solicitud de refuerzo (Q006, Q013).
+- [ ] M12.08 - Exposición de experiencias profesionales. — 🟨 Experiencia Nissan expuesta; otros casos no reconstruidos (Q001–009).
 - [ ] M12.09 - Comunicación verbal bajo presión.
 
 ### M13 - Preparación entrevista Megacentro
 
-Estado: ⬜ Pendiente
+Estado: 🟨 En curso
 
 - [ ] M13.01 - Investigación de la empresa.
 - [ ] M13.02 - Análisis del descriptor del cargo.
-- [ ] M13.03 - Identificación de experiencias relevantes.
+- [ ] M13.03 - Identificación de experiencias relevantes. — 🟨 Experiencia Nissan y referencias del CV consideradas; selección parcial.
 - [ ] M13.04 - Preparación de presentación profesional.
 - [ ] M13.05 - Simulación de entrevista de selección.
-- [ ] M13.06 - Simulación de entrevista técnica.
-- [ ] M13.07 - Resolución de escenarios empresariales.
-- [ ] M13.08 - Evaluación técnica y comunicacional.
+- [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas de entrevista realizadas en diagnóstico; simulación final pendiente.
+- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020).
+- [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación preliminar técnica y textual registrada; evaluación final pendiente.
 - [ ] M13.09 - Preparación de preguntas al entrevistador.
 - [ ] M13.10 - Revisión final.
 
