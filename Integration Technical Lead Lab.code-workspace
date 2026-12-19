@@ -1,0 +1,48 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "window.title": "🔗 Integration Technical Lead Lab",
+        "workbench.colorCustomizations": {
+            "titleBar.activeBackground": "#164E63",
+            "titleBar.activeForeground": "#FFFFFF",
+            "titleBar.inactiveBackground": "#083344",
+            "titleBar.inactiveForeground": "#FFFFFF",
+            "activityBar.background": "#083344",
+            "activityBar.foreground": "#FFFFFF",
+            "statusBar.background": "#0E7490",
+            "statusBar.foreground": "#FFFFFF"
+        },
+        "files.encoding": "utf8",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "editor.wordWrap": "on",
+        "editor.rulers": [
+            100
+        ],
+        "editor.renderWhitespace": "boundary",
+        "markdown.preview.breaks": true,
+        "markdown.validate.enabled": true,
+        "markdown.validate.fileLinks.enabled": "warning",
+        "markdown.validate.fragmentLinks.enabled": "warning",
+        "files.exclude": {
+            "**/.DS_Store": true,
+            "**/Thumbs.db": true
+        },
+        "search.exclude": {
+            "**/.git": true
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "yzhang.markdown-all-in-one",
+            "DavidAnson.vscode-markdownlint",
+            "bierner.markdown-preview-github-styles",
+            "eamodio.gitlens",
+            "humao.rest-client"
+        ]
+    }
+}
