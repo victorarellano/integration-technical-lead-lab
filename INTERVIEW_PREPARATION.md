@@ -524,8 +524,8 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 - **Fecha:** 19 de diciembre de 2026.
 - **Etapa:** 1 - Preparación entrevista Megacentro.
-- **Estado:** en curso; bloques 1 y 2 cerrados y aprobados por el participante.
-- **Alcance de este registro:** Q021–031. Q032 planteada, pendiente de respuesta.
+- **Estado:** sesión 002 cerrada; tres bloques y evaluaciones aprobados por el participante.
+- **Alcance de este registro:** Q021–041, incluido el complemento XI de Q023.
 - **Evidencia:** respuestas textuales y escenarios hipotéticos de esta sesión. Las respuestas sugeridas incorporan los refuerzos y no representan conocimiento autónomo adicional. No se realizaron laboratorios ni se acreditó experiencia productiva con S/4HANA o Datasphere. Las referencias SAP son puntos de consulta; no se verificaron en línea las particularidades de versiones, ediciones o conectores durante estos bloques.
 
 ## 9. Bloque 1 - SAP S/4HANA y mecanismos de integración
@@ -574,6 +574,18 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 | BAPI | Interfaz estandarizada de negocio SAP; las BAPI clásicas se implementan mediante módulos de función habilitados para RFC. |
 
 RFC es el mecanismo de invocación y BAPI define una operación de negocio; no todo módulo RFC es una BAPI. Muchas BAPI de modificación requieren confirmación explícita de transacción (por ejemplo, BAPI_TRANSACTION_COMMIT), según su contrato y contexto de ejecución. Se revisaron ejemplos de pedidos, órdenes de compra y materiales. Para nuevas integraciones, verificar interfaces liberadas y disponibles en la edición y versión correspondiente de S/4HANA, considerando Clean Core. No se comprobó disponibilidad de las BAPI concretas por edición.
+
+### 023 - Complemento: XI Adapter y ABAP Proxy
+
+**Roadmap:** M04.07 · M04.09.
+
+**Refuerzo:** XI Adapter permite intercambiar mensajes mediante XI 3.0 con sistemas compatibles. Los proxies ABAP se generan desde una interfaz de servicio y pueden emplear runtime XI o de servicios web; no todos los proxies son XI. CPI dispone de adaptadores XI sender y receiver. Distinguir IDoc (documento), BAPI (operación de negocio) y XI (protocolo de mensajería). XI permite comunicación síncrona y asíncrona según configuración. QoS como Best Effort o Exactly Once requiere considerar el flujo extremo a extremo; EOIO no está soportado de forma nativa por el adaptador y requiere modelamiento adicional.
+
+**Pregunta:** Una empresa dispone de SAP ECC y SAP PI/PO con 40 interfaces basadas en proxies ABAP y protocolo XI. La gerencia decide reemplazar PI/PO por CPI. ¿Qué ventaja tendría XI Adapter en lugar de reemplazar todas las interfaces con REST u OData?
+
+**Respuesta sugerida:** Reutilizaría los proxies existentes cuando sean compatibles, evitando rediseño innecesario y reduciendo el impacto sobre ABAP. Revisaría contratos, destinos, conectividad, QoS, tratamiento de errores y pruebas de regresión; una migración no es necesariamente transparente.
+
+**Observación:** el participante identificó la reutilización de proxies después del refuerzo. Evaluación conceptual aprobada; sin validación práctica. Referencias: [XI Adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/xi-adapter), [Setup XI Proxy Runtime](https://help.sap.com/docs/migration-guide-po/migration-guide-for-sap-process-orchestration/setting-up-xi-proxy-runtime), [XI Receiver Adapter](https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/configure-xi-receiver-adapter).
 
 ### 024 - Protección de las reglas de negocio
 
@@ -692,8 +704,109 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 - Componentes, conectores y aplicación práctica pendientes de validación independiente; sin experiencia práctica ni productiva acreditada.
 - Referencias de consulta: [SAP Help Portal](https://help.sap.com/), [SAP Business Accelerator Hub](https://api.sap.com/), [SAP Datasphere](https://help.sap.com/docs/SAP_DATASPHERE) y [OData](https://www.odata.org/documentation/).
 
-## 11. Continuidad de sesión 002
+## 11. Bloque 3 - Power BI y arquitectura de datos
 
-Bloques 1 y 2 cerrados con aprobación del participante. La sesión 002 continúa abierta. No se midió el tiempo efectivo; consultar ROADMAP.md para las estimaciones de actividades pendientes y SKILLS_MATRIX.md para niveles y límites.
+### 032 - Diagnóstico previo
 
-**Siguiente punto — Q032 (M05, M07):** ¿Qué conocimientos y experiencia tienes actualmente con Power BI? Distinguir implementación personal, supervisión técnica y conocimiento conceptual. Pregunta planteada, todavía sin respuesta; no se inició el refuerzo del bloque 3.
+**Roadmap:** M05 · M07.
+
+**Pregunta:** ¿Qué conocimientos y experiencia tienes actualmente con Power BI, distinguiendo implementación, supervisión y conocimiento conceptual?
+
+**Respuesta declarada:** no ha implementado Power BI; ha solicitado dashboards para visualizar indicadores. El CV registra coordinación de reportería y experiencia previa en ETL, DW y BI. No atribuir desarrollo especializado Power BI.
+
+**Refuerzo:** Power BI Desktop (desarrollo de modelos y reportes), Power Query (preparación de datos), modelo semántico y DAX (relaciones y cálculos), Power BI Service (publicación, colaboración, seguridad y actualización), Mobile y Report Server. Analogías con SSIS, SSAS y SSRS no implican equivalencia ni reemplazo obligatorio.
+
+### 033 - Reutilización de arquitectura analítica
+
+**Pregunta:** Ya existe un DW SQL Server alimentado por SSIS. ¿Es necesario reemplazar los ETL por Power Query para incorporar Power BI?
+
+**Respuesta sugerida:** No. Conservaría SSIS y el DW si cumplen los requerimientos. Si existe SSAS compatible, utilizaría conexión en vivo al modelo tabular o multidimensional, aprovechando sus medidas y relaciones; si no, evaluaría Import o DirectQuery. El servicio nube necesita un gateway cuando debe conectarse a SSAS on-premise.
+
+**Observación:** propuso autónomamente reutilizar SSAS y no reemplazar los ETL. Se confirmó que la conexión es posible.
+
+### 034 - Import frente a DirectQuery
+
+**Pregunta:** DW SQL Server sin SSAS, 200 usuarios, datos actualizados diariamente. ¿Qué modo elegirías y qué información técnica solicitarías?
+
+**Respuesta sugerida:** Compararía volumen del modelo, concurrencia real, dimensionamiento de DW y capacidad de Power BI, rendimiento y tiempos de actualización, restricciones de funcionalidad, costos y seguridad. Import es candidato razonable para actualización diaria y consultas frecuentes, pero DirectQuery también es válido si el volumen o necesidades de acceso lo justifican y el origen soporta las consultas. Validaría con pruebas de carga.
+
+**Observación:** eligió DirectQuery al tratarse de un DW, no OLTP. En complemento identificó capacidad del servidor y usuarios concurrentes. Se reforzó que DW dimensionado no obliga a DirectQuery, ni DW con capacidad insuficiente garantiza que Import sea viable. En Import se consulta la copia cargada; DirectQuery depende de consultas al origen y puede usar cachés. Live Connection consume un modelo semántico externo (por ejemplo, SSAS).
+
+### 035 - Power Query y DAX
+
+**Pregunta:** El DW ya tiene datos depurados por SSIS. Se necesita calcular dinámicamente crecimiento de ventas respecto al año anterior según sucursal y período. ¿SSIS, Power Query o DAX?
+
+**Respuesta sugerida:** DAX mediante una medida evaluada según el contexto de filtros del modelo semántico. SSIS y Power Query preparan y transforman datos. En Import, las columnas calculadas se materializan al procesar el modelo; las medidas se evalúan al consultar. Ejemplo: Total Ventas = SUM(Ventas[Importe]).
+
+**Observación:** seleccionó DAX correctamente por el carácter dinámico del cálculo. No se evaluó sintaxis avanzada ni implementación.
+
+### 036 - Modelamiento dimensional y granularidad
+
+**Pregunta:** Diseñar un modelo de ingresos por sucursal, producto, cliente y período. ¿Qué granularidad elegirías?
+
+**Respuesta sugerida:** Esquema estrella con FactIngresos, claves a DimSucursal, DimProducto, DimCliente y DimPeriodo, más medidas de ingresos y eventualmente cantidad. Definir primero qué representa cada fila junto con stakeholders. Evaluar granularidad diaria, mensual o transaccional según detalle, almacenamiento y análisis; una granularidad diaria puede ser adecuada, pero no recupera el detalle transaccional perdido. Frecuencia de carga y granularidad son decisiones independientes: la primera afecta principalmente frescura de datos.
+
+**Observación:** identificó hechos y dimensiones, propuso granularidad diaria con carga diaria y señaló la necesidad de acordar ambas decisiones con negocio; no atribuir implementación de Power BI. Razonamiento de modelamiento demostrado en el escenario.
+
+### 037 - On-premises Data Gateway
+
+**Pregunta:** ¿Qué función cumple el Gateway entre SQL Server privado y Power BI Service?
+
+**Respuesta sugerida:** Componente instalado en infraestructura accesible al origen que actúa como intermediario de conectividad para servicios Microsoft compatibles; inicia conexiones salientes sin requerir puertos entrantes a la red. No es un túnel genérico. Analogía conceptual con SAP Cloud Connector, no equivalencia técnica.
+
+**Observación:** identificó correctamente el propósito y la analogía con SAP Cloud Connector. Sin configuración práctica.
+
+### 038 - Continuidad y distribución de reportes
+
+**Pregunta:** ¿Qué sucede si falla el Gateway mientras se utiliza Import o DirectQuery?
+
+**Respuesta sugerida:** En Import se mantiene el reporte con la última carga exitosa, pero falla la actualización. En DirectQuery fallan consultas que necesitan el origen; resultados almacenados en caché pueden seguir visibles. Evaluar disponibilidad del gateway, origen y modo de acceso.
+
+**Observación:** respuesta correcta, con matiz de cachés. El participante propuso distribuir un archivo PBIX actualizado mediante carpeta compartida o repositorio documental y accesos directos de escritorio. Un PBIX no es ejecutable autónomo: requiere Power BI Desktop; en Import contiene datos/modelo/visuales. La copia central puede distribuirse, pero requiere estrategia de actualización, guardado, reemplazo concurrente, permisos y exposición de datos. No se confirmó un mecanismo nativo soportado para automatizar el refresco/guardado local del PBIX sin Service o Report Server. PDF es una exportación estática, no equivalente al PBIX.
+
+### 039 - Publicación y residencia de datos
+
+**Pregunta:** 200 usuarios necesitan indicadores, pero las políticas impiden almacenar datos corporativos en nube. ¿Qué alternativa recomendarías?
+
+**Respuesta sugerida:** Si la política solo prohíbe replicar el DW y permite procesamiento y almacenamiento de resultados en nube, evaluaría Power BI Service con DirectQuery y Gateway, sujeto a aprobación de seguridad. Si prohíbe almacenar o procesar cualquier dato corporativo en nube, recomendaría Power BI Report Server on-premise, considerando funcionalidad, compatibilidad y licenciamiento.
+
+**Observación:** eligió Service con DirectQuery para evitar copiar íntegramente el origen. Se precisó que resultados pueden procesarse y almacenarse en caché en la nube. La pregunta era ambigua respecto a la política; se diferenciaron ambos escenarios y el participante comprendió Report Server. No confundir ausencia de importación completa con ausencia total de datos en nube.
+
+### 040 - Row-Level Security (RLS)
+
+**Pregunta:** Un mismo reporte debe mostrar a cada gerente solo ingresos de sus sucursales. ¿Cómo resolverlo? ¿Por qué no basta un filtro visual?
+
+**Respuesta sugerida:** RLS dinámico en el modelo semántico mediante tabla UsuarioSucursal (UsuarioEmail, SucursalKey), relacionada con DimSucursal y FactIngresos. Se crea un rol cuya regla DAX en UsuarioSucursal es [UsuarioEmail] = USERPRINCIPALNAME(). Habilitar propagación del filtro de seguridad hacia DimSucursal en la relación correspondiente (Apply security filter in both directions), y de DimSucursal a FactIngresos; revisar efectos de la bidireccionalidad y probar. Publicar y asignar usuarios al rol de seguridad. En Service RLS no restringe los roles de workspace Admin, Member ni Contributor; aplica a Viewer. Si se usa Live Connection a SSAS, la seguridad se define en SSAS.
+
+**Observación:** solicitó enseñanza y explicación específica de la propagación, relacionándola con un JOIN/EXISTS de SQL. Después del refuerzo identificó que un filtro visual podría modificarse y permitir ver información no autorizada. RLS aplica a las consultas del modelo de los usuarios sujetos al rol, no solo a la visualización. Comprensión conceptual con asistencia, sin implementación ni prueba.
+
+### 041 - Arquitectura Datasphere y Power BI
+
+**Pregunta:** SAP S/4HANA, SQL Server, Datasphere, Power BI; actualización diaria, 200 usuarios. Diseñar responsabilidades y modos de integración/conexión.
+
+**Respuesta sugerida:** Fuentes S/4HANA y SQL Server; replicación diaria hacia Datasphere en horario de baja demanda, integración y modelamiento/exposición de datos. Power BI Service consume datos expuestos mediante una interfaz compatible, por ejemplo OData o SQL vía ODBC, en modo Import cuando sea viable. Coordinar actualizaciones para que Power BI cargue tras éxito de Datasphere, verificar frescura, almacenamiento duplicado, capacidad y controles de acceso/semántica. No asumir que todos los tipos de objetos o semántica son compatibles con todos los conectores.
+
+**Observación:** eligió correctamente replicación diaria y carga en horarios de bajo movimiento, más Import en Power BI; se complementó con dependencia de cargas, duplicación, seguridad y conectividad. Escenario conceptual, sin validar configuración real.
+
+### Referencias oficiales de consulta del bloque 3
+
+- [Power BI — fundamentos](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview)
+- [Modelos semánticos y SSAS](https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand)
+- [DirectQuery](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about)
+- [On-premises data gateway](https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem)
+- [Power BI Report Server](https://learn.microsoft.com/en-us/power-bi/report-server/get-started)
+- [RLS](https://learn.microsoft.com/en-us/power-bi/service-admin-rls)
+- [Datasphere: exposición de datos para consumo](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/40ec77ec24f244279a81448969a7e769.html)
+- [Datasphere: consumo OData](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/add771abf6f54c9d8de4c7e470a0e6f0.html)
+
+### Cierre del bloque 3
+
+Objetivo conceptual alcanzado y evaluación aprobada. Power BI nivel 2 con asistencia; modelamiento dimensional nivel 4 limitado al escenario; razonamiento arquitectónico nivel 4 limitado a los escenarios. Sin implementación práctica de Power BI declarada ni laboratorios ejecutados. Mantener M07 revisado, sin marcar competencias completadas integralmente.
+
+## 12. Cierre de sesión 002
+
+- 21 preguntas trabajadas (Q021–041), más complemento XI de Q023.
+- Cerrados con aprobación: S/4HANA y mecanismos de integración, Datasphere y Power BI/arquitectura de datos.
+- Se preservan las rectificaciones de Q031 y la aclaración de Q039, así como los límites de experiencia y validación práctica.
+- No se midió el tiempo efectivo. Ver ROADMAP.md para estimación restante y SKILLS_MATRIX.md para niveles provisionales.
+- Próximo punto: sesión 003, API Management (M03.06, M04.10), pregunta 042. Después Azure y CI/CD, investigación de Megacentro y simulación según planificación y disponibilidad.

@@ -27,7 +27,7 @@ Los cambios de estado requieren evidencia y aprobación del participante. El det
 - Entrevista: 21 de diciembre de 2026, 16:30 horas.
 - Objetivo: repasar y defender competencias declaradas en el CV, recuperar experiencias reales, reforzar brechas de mayor impacto y practicar comunicación técnica.
 - Alcance: preparación focalizada para Líder Técnico de Integraciones; no certificación ni formación desde cero como arquitecto.
-- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesión 001 cerrada; sesión 002 en curso; preguntas 001–031 trabajadas).
+- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesiones 001 y 002 cerradas; preguntas 001–041 trabajadas).
 
 ### Etapa 2 - Consolidación de competencias y deudas técnicas
 
@@ -77,21 +77,20 @@ Los tiempos corresponden a estudio efectivo, sin descansos, distribuido en bloqu
 En los temas desconocidos, realizar una comprobación breve del conocimiento previo, luego enseñar qué es la tecnología, qué problema resuelve, sus componentes principales, cuándo se utiliza (escenarios empresariales), su relación con herramientas conocidas y cómo explicarla en la entrevista; cerrar con una pregunta de comprensión. El objetivo inmediato es conocimiento conceptual y capacidad de argumentación honesta, no especialización ni validación productiva.
 
 
-#### Corte de avance — Sesión 002 (19 de diciembre)
+#### Corte de avance — cierre de sesión 002 (19 de diciembre)
 
-Los dos primeros bloques se cerraron con aprobación del participante para el alcance conceptual de la entrevista. No se realizó validación práctica ni se midió la duración efectiva. Se conserva la distribución aprobada como referencia histórica.
+Los tres bloques de prioridad alta se cerraron con aprobación del participante: S/4HANA y mecanismos de integración (incluido XI Adapter y ABAP Proxy), Datasphere y Power BI/arquitectura de datos. El alcance es conceptual para la entrevista; no se realizó validación práctica ni se midió la duración efectiva.
 
 | Día | Tema / actividad pendiente | Tiempo estimado según plan aprobado |
 |---|---|---:|
-| Sábado 19 | Power BI y arquitectura de datos (M05, M07), desde Q032 | 90 min |
 | Domingo 20 | API Management (M03.06, M04.10) | 45 min |
 | Domingo 20 | Azure y CI/CD (M10.05–07) | 60 min |
 | Domingo 20 | Investigación de Megacentro (M13.01) | 30 min |
 | Domingo 20 | Simulación de entrevista (M13.05–08) | 90 min |
 | Lunes 21 | Repaso final y preparación de preguntas (M13.09–10) | 45 min |
-| | **Total estimado de actividades pendientes** | **6 h** |
+| | **Total estimado de actividades pendientes** | **4 h 30 min** |
 
-El total es la suma de las estimaciones de las tareas pendientes (8 h 30 min menos 90 min y 60 min asignados a los bloques ya revisados), no una medición de tiempo transcurrido ni una obligación de completar toda la jornada. Se mantienen descansos y el límite de 30 minutos por tramo guiado. No se modifica la planificación de días ni se inicia un tema adicional sin aprobación.
+El total es la suma de estimaciones pendientes (6 h del corte anterior menos 90 min asignados a Power BI), no una medición del tiempo transcurrido. Se mantienen las fechas, descansos y tramos guiados de hasta 30 minutos, sujetos a disponibilidad y ajuste aprobado. Próximo punto: sesión 003, API Management, desde Q042.
 
 ### 4.2. Prioridades de entrenamiento
 
@@ -166,12 +165,12 @@ Estado: 🟨 En curso
 
 **Sesión 001:** cerrada, preguntas 001–020. Se evaluaron experiencias de Nissan, integración empresarial, arquitectura, datos, rendimiento, seguridad, continuidad operacional y liderazgo; se reforzó Cloud Connector y coreografía. La evidencia se registra en SKILLS_MATRIX.md e INTERVIEW_PREPARATION.md. Diagnóstico y validaciones prácticas aún pendientes; los módulos técnicos no se marcan completados por esta revisión conceptual.
 
-**Sesión 002:** en curso. Bloque 1 (Q021–026) y bloque 2 (Q027–031) cerrados con aprobación del participante: S/4HANA y mecanismos de integración; SAP Datasphere. Resultados conceptuales, sin validación práctica. La rectificación acordada de Q031 distingue la decisión estratégica de incorporar una tecnología del diseño técnico para adoptarla, incluyendo el análisis comparativo que corresponde al líder técnico.
+**Sesión 002:** cerrada con aprobación del participante. Bloque 1 (Q021–026, complemento XI de Q023), bloque 2 (Q027–031) y bloque 3 (Q032–041): S/4HANA e integración, SAP Datasphere y Power BI/arquitectura de datos. Resultados conceptuales, sin validación práctica. Q031 distingue la decisión estratégica de adoptar una tecnología del diseño técnico y análisis comparativo. Q039 distingue prohibición de replicar datos de prohibición de almacenar o procesar cualquier dato en la nube.
 
-M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: bloque 3, Power BI y arquitectura de datos (Q032, diagnóstico de conocimiento y experiencia aún sin respuesta).
+M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: sesión 003, API Management (Q042).
 
 - [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: caso Nissan (Q001–004, Q008–009).
-- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–031; S/4HANA e integración y Datasphere revisados conceptualmente; otras brechas pendientes.
+- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–041; S/4HANA e integración, Datasphere y Power BI revisados conceptualmente; otras brechas pendientes.
 - [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual realizada; práctica verbal y simulación pendientes.
 - [ ] M00.04 - Identificación de fortalezas y brechas. — 🟨 Fortalezas y brechas iniciales registradas; diagnóstico no finalizado.
 - [x] M00.05 - Priorización del aprendizaje. — ✅ Priorización inmediata aprobada y registrada en §4.2; se revisará al completar el diagnóstico.
@@ -228,9 +227,9 @@ Estado: 🟨 En curso
 - [ ] M04.04 - SAP Integration Suite. — 🟨 Integration Suite y criterios de uso revisados (Q002–003, Q010).
 - [ ] M04.05 - Cloud Integration (CPI). — 🟨 CPI en integración por archivos y tratamiento de fallos (Q002–003, Q007).
 - [ ] M04.06 - Integration Flows (iFlows). — 🟨 iFlows programados y Request-Reply descritos (Q002, Q007, Q012).
-- [ ] M04.07 - Adaptadores y protocolos. — 🟨 FTP/SFTP y adaptador revisados (Q002, Q006); práctica pendiente.
+- [ ] M04.07 - Adaptadores y protocolos. — 🟨 FTP/SFTP y XI Adapter revisados (Q002, Q006, complemento Q023); práctica y cobertura restante pendientes.
 - [ ] M04.08 - SAP Cloud Connector. — 🔁 Fundamentos y procedimiento reforzados (Q004–006); comprensión declarada, práctica bloqueada hasta recuperar trial BTP.
-- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟦 REST, OData, SOAP, IDoc, RFC y BAPI revisados; selección de mecanismos y escenario de migración ECC a S/4HANA (Q023–026); práctica y compatibilidad por edición pendientes de validar.
+- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟦 REST, OData, SOAP, IDoc, RFC, BAPI y XI/ABAP Proxy revisados (complemento Q023); selección de mecanismos y escenario de migración ECC a S/4HANA (Q023–026); práctica y compatibilidad por edición pendientes de validar.
 - [ ] M04.10 - SAP API Management.
 - [ ] M04.11 - Clean Core y extensibilidad.
 - [ ] M04.12 - SAP CAP y aplicaciones externas. — 🟦 CAP como capa de servicios y coordinación revisado (Q008–009).
@@ -267,15 +266,15 @@ Estado: 🟨 En curso
 
 ### M07 - Power BI y modelamiento analítico
 
-Estado: ⬜ Pendiente
+Estado: 🟦 Revisado conceptualmente para entrevista; práctica y validación integral pendientes.
 
-- [ ] M07.01 - Arquitectura y componentes de Power BI.
-- [ ] M07.02 - Orígenes y conectividad de datos.
-- [ ] M07.03 - Power Query.
-- [ ] M07.04 - Modelamiento dimensional.
-- [ ] M07.05 - Fundamentos de DAX.
-- [ ] M07.06 - Reportes y dashboards.
-- [ ] M07.07 - Actualización y seguridad de datos.
+- [ ] M07.01 - Arquitectura y componentes de Power BI. — 🟦 Desktop, Service, Report Server y responsabilidades (Q032–033, Q039).
+- [ ] M07.02 - Orígenes y conectividad de datos. — 🟦 Import, DirectQuery, Live Connection, SSAS, Gateway y Datasphere (Q033–034, Q037–038, Q041).
+- [ ] M07.03 - Power Query. — 🟦 Responsabilidad de preparación de datos frente a SSIS y DAX (Q033, Q035).
+- [ ] M07.04 - Modelamiento dimensional. — 🟦 Esquema estrella, hechos, dimensiones y granularidad; conocimiento demostrado en escenario (Q036).
+- [ ] M07.05 - Fundamentos de DAX. — 🟦 Medidas dinámicas, contexto de filtros y distinción de columnas calculadas (Q035).
+- [ ] M07.06 - Reportes y dashboards. — 🟦 Consumo, distribución PBIX y alternativas de publicación; sin desarrollo práctico (Q038–039).
+- [ ] M07.07 - Actualización y seguridad de datos. — 🟦 Frescura, interrupción del Gateway, RLS dinámico y dependencias de actualización (Q036–041).
 
 ### M08 - Seguridad de integraciones
 
@@ -359,7 +358,7 @@ Estado: 🟨 En curso
 - [ ] M13.04 - Preparación de presentación profesional.
 - [ ] M13.05 - Simulación de entrevista de selección.
 - [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas de entrevista realizadas en diagnóstico; simulación final pendiente.
-- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031).
+- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031, Q033–041).
 - [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación preliminar técnica y textual registrada; evaluación final pendiente.
 - [ ] M13.09 - Preparación de preguntas al entrevistador.
 - [ ] M13.10 - Revisión final.
