@@ -17,9 +17,9 @@ Preparar respuestas claras y técnicamente fundamentadas sobre una experiencia r
 
 ---
 
-## 1. Preguntas y respuestas mejoradas
+### 1. Preguntas y respuestas mejoradas
 
-### 001 - Experiencia profesional en integración SAP
+#### 001 - Experiencia profesional en integración SAP
 
 **Roadmap:** M00.01 · M04 · M12.08.
 
@@ -33,7 +33,7 @@ Preparar respuestas claras y técnicamente fundamentadas sobre una experiencia r
 
 **Evaluación:** contexto funcional y responsabilidad personal explicados. Destacar el problema del negocio antes de enumerar tecnologías.
 
-### 002 - Diseño de la solución de integración
+#### 002 - Diseño de la solución de integración
 
 **Roadmap:** M00.02 · M01 · M04 · M02.10.
 
@@ -49,7 +49,7 @@ Preparar respuestas claras y técnicamente fundamentadas sobre una experiencia r
 
 La configuración de accesos mediante SAP Cloud Connector fue delegada. El alcance original descrito incluía una segunda etapa funcional en Fiori, no se ha confirmado aquí su fecha de puesta en producción ni la responsabilidad personal del participante sobre esa aplicación.
 
-### 003 - Justificación del preprocesamiento externo
+#### 003 - Justificación del preprocesamiento externo
 
 **Roadmap:** M02.10 · M01.05 · M04.05.
 
@@ -63,7 +63,7 @@ La configuración de accesos mediante SAP Cloud Connector fue delegada. El alcan
 
 **Refuerzo:** minimizar scripts personalizados cuando existen mecanismos estándar adecuados es un criterio de diseño, no una regla absoluta. La normalización externa debe justificarse frente a las capacidades de transformación disponibles en la plataforma.
 
-### 004 - Experiencia con SAP Cloud Connector
+#### 004 - Experiencia con SAP Cloud Connector
 
 **Roadmap:** M00.01 · M04.08.
 
@@ -75,7 +75,7 @@ La configuración de accesos mediante SAP Cloud Connector fue delegada. El alcan
 
 **Distinción:** diseño y coordinación profesional confirmados por el relato, configuración productiva directa no realizada. Práctica de laboratorio declarada, validación práctica pendiente en este diagnóstico.
 
-### 005 - Fundamentos de SAP Cloud Connector
+#### 005 - Fundamentos de SAP Cloud Connector
 
 **Roadmap:** M04.08 · M08 · M00.02.
 
@@ -89,7 +89,7 @@ La configuración de accesos mediante SAP Cloud Connector fue delegada. El alcan
 
 **Evaluación:** el propósito y la seguridad fueron identificados autónomamente. El mecanismo de establecimiento del túnel y el mapeo virtual se reforzaron durante la revisión.
 
-### 006 - Aplicación práctica de Cloud Connector
+#### 006 - Aplicación práctica de Cloud Connector
 
 **Roadmap:** M04.08 · M04.07.
 
@@ -105,7 +105,7 @@ La configuración de accesos mediante SAP Cloud Connector fue delegada. El alcan
 
 La sección 3 contiene el procedimiento ilustrativo utilizado en el repaso. SFTP es un protocolo basado en SSH, no debe identificarse automáticamente con el FTP mencionado en la experiencia Nissan.
 
-### 007 - Enterprise Integration Patterns y manejo de fallos
+#### 007 - Enterprise Integration Patterns y manejo de fallos
 
 **Roadmap:** M01.05 · M01.07 · M01.08 · M04.06 · M04.13.
 
@@ -126,7 +126,7 @@ La sección 3 contiene el procedimiento ilustrativo utilizado en el repaso. SFTP
 
 Se acordó no profundizar en detalles que obliguen a recuperar el proyecto original antes de la entrevista. La revisión de consistencia, idempotencia y recuperación puede retomarse posteriormente mediante escenarios hipotéticos claramente diferenciados.
 
-### 008 - SAP CAP como capa de servicios
+#### 008 - SAP CAP como capa de servicios
 
 **Roadmap:** M02.10 · M04.12 · M05.09.
 
@@ -140,7 +140,7 @@ Se acordó no profundizar en detalles que obliguen a recuperar el proyecto origi
 
 **Evaluación:** separación de responsabilidades y trazabilidad justificadas. La respuesta incorpora la aclaración posterior de la pregunta 009 sobre la ubicación de las reglas en HANA.
 
-### 009 - Autonomía y liderazgo técnico
+#### 009 - Autonomía y liderazgo técnico
 
 **Roadmap:** M11.03 · M11.10 · M11.11 · M12.05.
 
@@ -156,9 +156,9 @@ Se acordó no profundizar en detalles que obliguen a recuperar el proyecto origi
 
 ---
 
-## 2. Arquitectura conceptual de Nissan NSAMVP
+### 2. Arquitectura conceptual de Nissan NSAMVP
 
-### 2.1. Flujo de integración y consumo
+#### 2.1. Flujo de integración y consumo
 
 ```mermaid
 flowchart TD
@@ -177,7 +177,7 @@ flowchart TD
 
 **Lectura del diagrama:** las flechas sólidas representan el flujo lógico de datos u operaciones, no necesariamente conexiones físicas directas. Cloud Connector habilitaba el acceso al FTP desde CPI; no efectuaba la normalización. La ubicación del archivo normalizado, el tipo exacto de adaptador FTP/SFTP y los detalles del mecanismo de consulta de Fiori no se han verificado.
 
-### 2.2. Responsabilidades principales
+#### 2.2. Responsabilidades principales
 
 | Componente | Responsabilidad descrita |
 |---|---|
@@ -189,7 +189,7 @@ flowchart TD
 | HANA | Persistir información logística y ejecutar procedimientos almacenados con reglas de negocio. |
 | Fiori / Dealer Portal | Ingreso y consulta de información para dar soporte al seguimiento de vehículos, según la etapa funcional descrita. |
 
-### 2.3. Manejo de fallos y recuperación operacional
+#### 2.3. Manejo de fallos y recuperación operacional
 
 ```mermaid
 flowchart TD
@@ -209,7 +209,7 @@ El diagrama presenta el flujo operacional descrito. No establece garantías de a
 
 ---
 
-## 3. Refuerzo técnico - Conectividad SFTP on-premise
+### 3. Refuerzo técnico - Conectividad SFTP on-premise
 
 Ejercicio ilustrativo para recuperar conocimientos; **no representa la configuración real de Nissan**.
 
@@ -229,7 +229,7 @@ flowchart TD
     CS -->|"Acceso mediante túnel establecido"| CC
 ```
 
-### 3.1. Configuración de ejemplo
+#### 3.1. Configuración de ejemplo
 
 1. Vincular SAP Cloud Connector con la subcuenta correspondiente.
 2. Crear el mapeo en Cloud To On-Premises / Access Control:
@@ -261,7 +261,7 @@ flowchart TD
 
 **Validación pendiente:** ejecutar este procedimiento en el laboratorio cuando se recupere el acceso a BTP. Los nombres y opciones pueden variar según el perfil de runtime y versión del adaptador.
 
-### 3.2. Referencias oficiales para consultar
+#### 3.2. Referencias oficiales para consultar
 
 - [SAP Help - Configure Access Control (TCP)](https://help.sap.com/docs/CP_CONNECTIVITY/cca91383641e40ffbe03bdc78f00f681/befd4374d33a4833be117d7149b6a103.html?locale=en-US).
 - [SAP Help - Configure the SFTP Sender Adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-sftp-sender-adapter).
@@ -270,7 +270,7 @@ flowchart TD
 
 ---
 
-## 4. Decisiones arquitectónicas y trade-offs
+### 4. Decisiones arquitectónicas y trade-offs
 
 Las ventajas y riesgos son criterios de análisis para defender las decisiones, no son resultados medidos en Nissan.
 
@@ -283,7 +283,7 @@ Las ventajas y riesgos son criterios de análisis para defender las decisiones, 
 | Procedimientos almacenados en HANA | Los stakeholders conocían SQL y necesitaban comprender las reglas. | Aprovechamiento del conocimiento existente y procesamiento próximo a los datos frente a acoplamiento a HANA y coordinación de pruebas y versiones. |
 | Notificación al operador | Informar errores y mantener identificada la carga pendiente. | Facilita intervención humana, no reemplaza una estrategia de recuperación, idempotencia ni observabilidad integral. |
 
-## 5. Posibles contrapreguntas de entrevista
+### 5. Posibles contrapreguntas de entrevista
 
 No es necesario responderlas ahora. Son escenarios de preparación, no afirmaciones sobre la implementación original.
 
@@ -296,7 +296,7 @@ No es necesario responderlas ahora. Son escenarios de preparación, no afirmacio
 | ¿Has configurado Cloud Connector en producción? | No directamente en Nissan: decisión de diseño y coordinación, práctica declarada en laboratorio. |
 | ¿Qué resultados obtuvo el proyecto? | Explicar el objetivo de centralización y trazabilidad, evitando métricas o resultados de producción no confirmados. |
 
-## 6. Evaluación preliminar del bloque Nissan
+### 6. Evaluación preliminar del bloque Nissan
 
 No se asignan niveles definitivos ni se marcan competencias como completadas. Esta tabla es evidencia preparatoria para la futura actualización de SKILLS_MATRIX.md.
 
@@ -310,7 +310,7 @@ No se asignan niveles definitivos ni se marcan competencias como completadas. Es
 | Liderazgo técnico (M11) | Declaró autonomía para decidir, presentar decisiones y coordinar configuración de conectividad. | Recuperar evidencias equivalentes en otras experiencias. |
 | Comunicación profesional (M12) | Buen contexto de negocio y explicación técnica, oportunidad de síntesis detectada. | Practicar respuestas verbales de 60–90 segundos sin memorizar textos. |
 
-### Puntos para el cierre y la siguiente sesión
+#### Puntos para el cierre y la siguiente sesión
 
 - Mantener como fortaleza preliminar la capacidad de justificar decisiones en función de restricciones y necesidades del negocio.
 - Priorizar respuestas de alto nivel, con profundidad adaptada a la pregunta del entrevistador.
@@ -321,11 +321,11 @@ No se asignan niveles definitivos ni se marcan competencias como completadas. Es
 
 ---
 
-## 7. Bloque transversal - Preguntas 010–020
+### 7. Bloque transversal - Preguntas 010–020
 
 Preguntas originales completas y respuestas sugeridas, basadas en las respuestas del participante y los refuerzos realizados durante la sesión. Las respuestas mejoradas no constituyen evidencia adicional de conocimiento autónomo ni de experiencia productiva.
 
-### 010 - Arquitectura de integración empresarial
+#### 010 - Arquitectura de integración empresarial
 
 **Roadmap:** M01.02–03 · M02.10.
 
@@ -341,7 +341,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** el participante priorizó una plataforma consolidada. Se reforzó que desarrollar una integración en el backend no implica necesariamente una mayor tasa de errores, deben compararse las alternativas y sus trade-offs.
 
-### 011 - Integración síncrona y asíncrona
+#### 011 - Integración síncrona y asíncrona
 
 **Roadmap:** M01.04 · M01.07.
 
@@ -355,7 +355,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** respuesta correcta y con ejemplos pertinentes. Una cola no garantiza por sí sola que el destinatario procese el mensaje exitosamente.
 
-### 012 - Idempotencia
+#### 012 - Idempotencia
 
 **Roadmap:** M01.07–08 · M04.06.
 
@@ -373,7 +373,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** el participante propuso tres alternativas: control de procesados mediante Idempotent Process Call/Data Store, consulta previa GET antes de POST y reutilización de Message ID. El control en CPI no garantiza por sí solo que una llamada que terminó con timeout no haya sido confirmada en SAP. Una consulta previa tampoco evita necesariamente duplicados concurrentes. La garantía depende del contrato del receptor, si no se puede determinar el resultado, corresponde reconciliar o gestionar el caso pendiente en lugar de reintentar ciegamente.
 
-### 013 - Orquestación y coreografía
+#### 013 - Orquestación y coreografía
 
 **Roadmap:** M01.06 · M09.03–04.
 
@@ -391,7 +391,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** el participante solicitó explicación inicial de los conceptos, después identificó autónomamente la dificultad de trazabilidad y el mecanismo de correlación. No se evaluó implementación práctica.
 
-### 014 - Arquitectura de soluciones
+#### 014 - Arquitectura de soluciones
 
 **Roadmap:** M02.04–07 · M02.10.
 
@@ -407,7 +407,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** el participante identificó los principales trade-offs de sistemas distribuidos. La complejidad del negocio por sí sola no obliga a usar microservicios. Conocimiento conceptual demostrado, sin experiencia práctica declarada en microservicios.
 
-### 015 - Integración de datos: ETL y ELT
+#### 015 - Integración de datos: ETL y ELT
 
 **Roadmap:** M05.02.
 
@@ -421,7 +421,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** respuesta inicial correcta, identificó sensibilidad y capacidad de procesamiento como criterios.
 
-### 016 - Calidad e integración de datos
+#### 016 - Calidad e integración de datos
 
 **Roadmap:** M05.03 · M05.09.
 
@@ -437,7 +437,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** el participante identificó el modelo canónico y la deduplicación, se complementó la respuesta con reglas de resolución de inconsistencias y fuente autorizada. Estos problemas también se relacionan con Master Data Management (MDM).
 
-### 017 - Rendimiento de bases de datos
+#### 017 - Rendimiento de bases de datos
 
 **Roadmap:** M06.03 · M06.05–09.
 
@@ -455,7 +455,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** buena secuencia de diagnóstico y alternativas de resolución. Actualizar estadísticas, forzar un plan o crear índices no son acciones automáticas: deben estar justificadas por la evidencia.
 
-### 018 - Seguridad de integraciones
+#### 018 - Seguridad de integraciones
 
 **Roadmap:** M08.01–04.
 
@@ -471,7 +471,7 @@ Evalúa las alternativas desde la perspectiva de un líder técnico.
 
 **Observación:** respuesta inicial conceptualmente correcta. La validación de una conexión TLS y la validación de los permisos del token cumplen responsabilidades distintas, JWT no es un protocolo de autorización.
 
-### 019 - Continuidad operacional y gestión de incidentes
+#### 019 - Continuidad operacional y gestión de incidentes
 
 **Roadmap:** M09.03–05 · M09.10 · M11.09–10.
 
@@ -491,7 +491,7 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 **Observación:** se evalúa la gestión integral del incidente, no solamente las medidas de contingencia. La mitigación busca recuperar rápidamente el servicio, la resolución definitiva y las acciones preventivas buscan eliminar o reducir la causa del fallo. El participante describió correctamente ambas etapas.
 
-### 020 - Liderazgo técnico y gestión de deuda técnica
+#### 020 - Liderazgo técnico y gestión de deuda técnica
 
 **Roadmap:** M11.04 · M11.08 · M11.10–11.
 
@@ -509,7 +509,7 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 ---
 
-## 8. Cierre de sesión 001
+### 8. Cierre de sesión 001
 
 - 20 preguntas trabajadas. No se requiere repetir de inmediato los fundamentos respondidos satisfactoriamente.
 - Fortalezas observadas: razonamiento y argumentación técnica, alternativas de integración, arquitectura, resolución de problemas, seguridad y liderazgo. La síntesis mejoró en las respuestas transversales.
@@ -528,9 +528,9 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 - **Alcance de este registro:** Q021–041, incluido el complemento XI de Q023.
 - **Evidencia:** respuestas textuales y escenarios hipotéticos de esta sesión. Las respuestas sugeridas incorporan los refuerzos y no representan conocimiento autónomo adicional. No se realizaron laboratorios ni se acreditó experiencia productiva con S/4HANA o Datasphere. Las referencias SAP son puntos de consulta; no se verificaron en línea las particularidades de versiones, ediciones o conectores durante estos bloques.
 
-## 9. Bloque 1 - SAP S/4HANA y mecanismos de integración
+### 9. Bloque 1 - SAP S/4HANA y mecanismos de integración
 
-### 021 - Conocimiento previo de SAP S/4HANA
+#### 021 - Conocimiento previo de SAP S/4HANA
 
 **Roadmap:** M04.02.
 
@@ -542,7 +542,7 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 **Observación:** el participante identificó inicialmente S/4HANA como el ERP de SAP. Se reforzaron sus fundamentos y la distinción de productos. La experiencia con BTP, CPI, CAP y HANA no implica experiencia directa con S/4HANA.
 
-### 022 - Integración de comercio electrónico con SAP
+#### 022 - Integración de comercio electrónico con SAP
 
 **Roadmap:** M04.02 · M04.09 · M01.03.
 
@@ -554,7 +554,7 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 **Observación:** el participante identificó ambas operaciones y, al solicitarse la justificación, explicó centralización, abstracción y separación de responsabilidades. La abstracción reduce el impacto de cambios en el ERP, no garantiza que desaparezca. Una consulta de disponibilidad no garantiza reserva de inventario.
 
-### 023 - Conocimiento previo de mecanismos de integración
+#### 023 - Conocimiento previo de mecanismos de integración
 
 **Roadmap:** M04.09.
 
@@ -575,7 +575,7 @@ Como líder técnico, ¿cómo gestionarías el incidente desde su detección has
 
 RFC es el mecanismo de invocación y BAPI define una operación de negocio; no todo módulo RFC es una BAPI. Muchas BAPI de modificación requieren confirmación explícita de transacción (por ejemplo, BAPI_TRANSACTION_COMMIT), según su contrato y contexto de ejecución. Se revisaron ejemplos de pedidos, órdenes de compra y materiales. Para nuevas integraciones, verificar interfaces liberadas y disponibles en la edición y versión correspondiente de S/4HANA, considerando Clean Core. No se comprobó disponibilidad de las BAPI concretas por edición.
 
-### 023 - Complemento: XI Adapter y ABAP Proxy
+##### 023 - Complemento: XI Adapter y ABAP Proxy
 
 **Roadmap:** M04.07 · M04.09.
 
@@ -587,7 +587,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante identificó la reutilización de proxies después del refuerzo. Evaluación conceptual aprobada; sin validación práctica. Referencias: [XI Adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/xi-adapter), [Setup XI Proxy Runtime](https://help.sap.com/docs/migration-guide-po/migration-guide-for-sap-process-orchestration/setting-up-xi-proxy-runtime), [XI Receiver Adapter](https://help.sap.com/docs/SAP_INTEGRATION_SUITE/51ab953548be4459bfe8539ecaeee98d/configure-xi-receiver-adapter).
 
-### 024 - Protección de las reglas de negocio
+#### 024 - Protección de las reglas de negocio
 
 **Roadmap:** M04.09 · M02.02.
 
@@ -599,7 +599,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante reconoció el riesgo de romper reglas y reformuló correctamente con encapsulación e invariantes. Las reglas las aplica la lógica del ERP, no la interfaz por sí sola. Se relacionó con Beridian de manera conceptual.
 
-### 025 - Selección de mecanismos de integración
+#### 025 - Selección de mecanismos de integración
 
 **Roadmap:** M04.09 · M01.04–05.
 
@@ -611,7 +611,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante seleccionó REST/OData e IDoc correctamente. Se aclaró que OData es un estándar abierto, no está limitado al ecosistema SAP y utiliza convenciones RESTful como $filter, $select, $expand y $metadata; la capacidad concreta depende del servicio. La asincronía no obliga a utilizar IDoc.
 
-### 026 - Migración de ECC a S/4HANA
+#### 026 - Migración de ECC a S/4HANA
 
 **Roadmap:** M04.02 · M04.09 · M02.10 · M11.03–04.
 
@@ -623,15 +623,15 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante identificó compatibilidad de BAPI, preservación de contratos, desacoplamiento por CPI y rendimiento. Se reforzó que el contrato intacto no garantiza comportamiento inalterado y se complementaron las dimensiones operacionales. No es evidencia de una migración real.
 
-### Cierre del bloque 1
+#### Cierre del bloque 1
 
 - M04.02 y M04.09: revisados para la entrevista, sin marcar completado integral.
 - Niveles provisionales aprobados: S/4HANA conceptual 1; mecanismos de integración 2 después de refuerzo asistido; razonamiento arquitectónico compatible con 4 en el escenario Q026, con omisiones operacionales.
 - Validación productiva y práctica pendientes.
 
-## 10. Bloque 2 - SAP Datasphere
+### 10. Bloque 2 - SAP Datasphere
 
-### 027 - Conocimiento previo de Datasphere
+#### 027 - Conocimiento previo de Datasphere
 
 **Roadmap:** M05.08.
 
@@ -643,7 +643,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante identificó correctamente la federación y la posibilidad de consolidar vistas de diversos orígenes. Se distinguieron consultas federadas sin copia persistente previa y replicación con almacenamiento local, relacionándolas con FDW de PostgreSQL y ETL tradicional como analogías conceptuales.
 
-### 028 - Federación frente a replicación
+#### 028 - Federación frente a replicación
 
 **Roadmap:** M05.08 · M05.02 · M05.07.
 
@@ -657,7 +657,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Refuerzo de componentes:** Connections; Spaces; Data Integration Monitor; Data Builder y Business Builder; Catalog; Remote Tables y Local Tables; Replication Flows, Transformation Flows/Data Flows; vistas gráficas y SQL; Analytic Models. Se explicó su relación con una arquitectura de almacenamiento y transformación de datos. Los componentes se revisaron, pero su funcionamiento no fue validado independientemente ni en un entorno.
 
-### 029 - Capa semántica
+#### 029 - Capa semántica
 
 **Roadmap:** M05.08 · M07.04.
 
@@ -669,7 +669,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante relacionó correctamente la capa semántica con conceptos de negocio y cubos OLAP. Se precisó que distintos consumidores pueden no conservar la misma semántica según el mecanismo de acceso; no se comprobó la conexión concreta entre Power BI y Datasphere.
 
-### 030 - Integración transaccional y analítica SAP
+#### 030 - Integración transaccional y analítica SAP
 
 **Roadmap:** M04.05 · M04.02 · M05.08 · M07.
 
@@ -681,7 +681,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** el participante identificó CPI y Datasphere inicialmente y, al solicitar completar responsabilidades, incorporó el ERP y Power BI. Se reforzó la separación de responsabilidades con asistencia.
 
-### 031 - Evaluación tecnológica y adopción de Datasphere
+#### 031 - Evaluación tecnológica y adopción de Datasphere
 
 **Roadmap:** M05.08 · M02.10 · M11.03–04 · M11.11.
 
@@ -697,16 +697,16 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación y rectificación aprobada:** el participante interpretó la incorporación como una decisión ya tomada por la jefatura. Propuso una arquitectura híbrida, adquirir experiencia y eventualmente migrar el DW con objetivo de reducir costos. En la discusión posterior distinguió explícitamente la responsabilidad del líder técnico: entregar un cuadro comparativo de herramientas, costos, rendimiento y limitaciones para informar a la gerencia. El asistente reconoció la ambigüedad del escenario y retiró la observación de falta de justificación bajo la premisa del participante. La estrategia, gestión de riesgos y análisis comparativo fueron reconocidos como correctos; el posible ahorro permanece sujeto a validación. No se realizó una comparación económica ni prueba de rendimiento real.
 
-### Cierre del bloque 2
+#### Cierre del bloque 2
 
 - M05.08 revisado; nivel conceptual provisional 2 (con asistencia), aprobado.
 - Comprensión demostrada de federación, replicación y sus trade-offs, propósito, semántica y separación de integración transaccional y analítica. Razonamiento asistido sobre adopción híbrida y análisis comparativo.
 - Componentes, conectores y aplicación práctica pendientes de validación independiente; sin experiencia práctica ni productiva acreditada.
 - Referencias de consulta: [SAP Help Portal](https://help.sap.com/), [SAP Business Accelerator Hub](https://api.sap.com/), [SAP Datasphere](https://help.sap.com/docs/SAP_DATASPHERE) y [OData](https://www.odata.org/documentation/).
 
-## 11. Bloque 3 - Power BI y arquitectura de datos
+### 11. Bloque 3 - Power BI y arquitectura de datos
 
-### 032 - Diagnóstico previo
+#### 032 - Diagnóstico previo
 
 **Roadmap:** M05 · M07.
 
@@ -716,7 +716,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Refuerzo:** Power BI Desktop (desarrollo de modelos y reportes), Power Query (preparación de datos), modelo semántico y DAX (relaciones y cálculos), Power BI Service (publicación, colaboración, seguridad y actualización), Mobile y Report Server. Analogías con SSIS, SSAS y SSRS no implican equivalencia ni reemplazo obligatorio.
 
-### 033 - Reutilización de arquitectura analítica
+#### 033 - Reutilización de arquitectura analítica
 
 **Pregunta:** Ya existe un DW SQL Server alimentado por SSIS. ¿Es necesario reemplazar los ETL por Power Query para incorporar Power BI?
 
@@ -724,7 +724,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** propuso autónomamente reutilizar SSAS y no reemplazar los ETL. Se confirmó que la conexión es posible.
 
-### 034 - Import frente a DirectQuery
+#### 034 - Import frente a DirectQuery
 
 **Pregunta:** DW SQL Server sin SSAS, 200 usuarios, datos actualizados diariamente. ¿Qué modo elegirías y qué información técnica solicitarías?
 
@@ -732,7 +732,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** eligió DirectQuery al tratarse de un DW, no OLTP. En complemento identificó capacidad del servidor y usuarios concurrentes. Se reforzó que DW dimensionado no obliga a DirectQuery, ni DW con capacidad insuficiente garantiza que Import sea viable. En Import se consulta la copia cargada; DirectQuery depende de consultas al origen y puede usar cachés. Live Connection consume un modelo semántico externo (por ejemplo, SSAS).
 
-### 035 - Power Query y DAX
+#### 035 - Power Query y DAX
 
 **Pregunta:** El DW ya tiene datos depurados por SSIS. Se necesita calcular dinámicamente crecimiento de ventas respecto al año anterior según sucursal y período. ¿SSIS, Power Query o DAX?
 
@@ -740,7 +740,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** seleccionó DAX correctamente por el carácter dinámico del cálculo. No se evaluó sintaxis avanzada ni implementación.
 
-### 036 - Modelamiento dimensional y granularidad
+#### 036 - Modelamiento dimensional y granularidad
 
 **Pregunta:** Diseñar un modelo de ingresos por sucursal, producto, cliente y período. ¿Qué granularidad elegirías?
 
@@ -748,7 +748,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** identificó hechos y dimensiones, propuso granularidad diaria con carga diaria y señaló la necesidad de acordar ambas decisiones con negocio; no atribuir implementación de Power BI. Razonamiento de modelamiento demostrado en el escenario.
 
-### 037 - On-premises Data Gateway
+#### 037 - On-premises Data Gateway
 
 **Pregunta:** ¿Qué función cumple el Gateway entre SQL Server privado y Power BI Service?
 
@@ -756,7 +756,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** identificó correctamente el propósito y la analogía con SAP Cloud Connector. Sin configuración práctica.
 
-### 038 - Continuidad y distribución de reportes
+#### 038 - Continuidad y distribución de reportes
 
 **Pregunta:** ¿Qué sucede si falla el Gateway mientras se utiliza Import o DirectQuery?
 
@@ -764,7 +764,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** respuesta correcta, con matiz de cachés. El participante propuso distribuir un archivo PBIX actualizado mediante carpeta compartida o repositorio documental y accesos directos de escritorio. Un PBIX no es ejecutable autónomo: requiere Power BI Desktop; en Import contiene datos/modelo/visuales. La copia central puede distribuirse, pero requiere estrategia de actualización, guardado, reemplazo concurrente, permisos y exposición de datos. No se confirmó un mecanismo nativo soportado para automatizar el refresco/guardado local del PBIX sin Service o Report Server. PDF es una exportación estática, no equivalente al PBIX.
 
-### 039 - Publicación y residencia de datos
+#### 039 - Publicación y residencia de datos
 
 **Pregunta:** 200 usuarios necesitan indicadores, pero las políticas impiden almacenar datos corporativos en nube. ¿Qué alternativa recomendarías?
 
@@ -772,7 +772,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** eligió Service con DirectQuery para evitar copiar íntegramente el origen. Se precisó que resultados pueden procesarse y almacenarse en caché en la nube. La pregunta era ambigua respecto a la política; se diferenciaron ambos escenarios y el participante comprendió Report Server. No confundir ausencia de importación completa con ausencia total de datos en nube.
 
-### 040 - Row-Level Security (RLS)
+#### 040 - Row-Level Security (RLS)
 
 **Pregunta:** Un mismo reporte debe mostrar a cada gerente solo ingresos de sus sucursales. ¿Cómo resolverlo? ¿Por qué no basta un filtro visual?
 
@@ -780,7 +780,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** solicitó enseñanza y explicación específica de la propagación, relacionándola con un JOIN/EXISTS de SQL. Después del refuerzo identificó que un filtro visual podría modificarse y permitir ver información no autorizada. RLS aplica a las consultas del modelo de los usuarios sujetos al rol, no solo a la visualización. Comprensión conceptual con asistencia, sin implementación ni prueba.
 
-### 041 - Arquitectura Datasphere y Power BI
+#### 041 - Arquitectura Datasphere y Power BI
 
 **Pregunta:** SAP S/4HANA, SQL Server, Datasphere, Power BI; actualización diaria, 200 usuarios. Diseñar responsabilidades y modos de integración/conexión.
 
@@ -788,7 +788,7 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 
 **Observación:** eligió correctamente replicación diaria y carga en horarios de bajo movimiento, más Import en Power BI; se complementó con dependencia de cargas, duplicación, seguridad y conectividad. Escenario conceptual, sin validar configuración real.
 
-### Referencias oficiales de consulta del bloque 3
+#### Referencias oficiales de consulta del bloque 3
 
 - [Power BI — fundamentos](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview)
 - [Modelos semánticos y SSAS](https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand)
@@ -799,14 +799,414 @@ RFC es el mecanismo de invocación y BAPI define una operación de negocio; no t
 - [Datasphere: exposición de datos para consumo](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/40ec77ec24f244279a81448969a7e769.html)
 - [Datasphere: consumo OData](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/add771abf6f54c9d8de4c7e470a0e6f0.html)
 
-### Cierre del bloque 3
+#### Cierre del bloque 3
 
 Objetivo conceptual alcanzado y evaluación aprobada. Power BI nivel 2 con asistencia; modelamiento dimensional nivel 4 limitado al escenario; razonamiento arquitectónico nivel 4 limitado a los escenarios. Sin implementación práctica de Power BI declarada ni laboratorios ejecutados. Mantener M07 revisado, sin marcar competencias completadas integralmente.
 
-## 12. Cierre de sesión 002
+### 12. Cierre de sesión 002
 
 - 21 preguntas trabajadas (Q021–041), más complemento XI de Q023.
 - Cerrados con aprobación: S/4HANA y mecanismos de integración, Datasphere y Power BI/arquitectura de datos.
 - Se preservan las rectificaciones de Q031 y la aclaración de Q039, así como los límites de experiencia y validación práctica.
 - No se midió el tiempo efectivo. Ver ROADMAP.md para estimación restante y SKILLS_MATRIX.md para niveles provisionales.
 - Próximo punto: sesión 003, API Management (M03.06, M04.10), pregunta 042. Después Azure y CI/CD, investigación de Megacentro y simulación según planificación y disponibilidad.
+
+---
+
+## Sesión 003 - Refuerzo de brechas técnicas (corte parcial)
+
+- **Fecha:** 20 de diciembre de 2026.
+- **Etapa:** 1 - Preparación entrevista Megacentro.
+- **Alcance cerrado con aprobación:** API Management (Q042–046) y Azure/CI/CD (Q047–058).
+- **Estado:** sesión 003 en curso; investigación de Megacentro y simulación pendientes. El primer escenario de investigación (Q059) se planteó, pero aún no fue respondido.
+- **Objetivo:** comprender y explicar tecnologías relevantes para el cargo, resolver escenarios conceptuales y defender experiencia real en automatización. No se realizaron laboratorios ni se acreditaron nuevas implementaciones productivas.
+- **Criterio documental solicitado:** cuando se declara desconocimiento o experiencia limitada, conservar explicaciones suficientes para repasar autónomamente: propósito, componentes, funcionamiento, escenarios, relación con tecnologías conocidas, preguntas, respuestas, correcciones, referencias y pendientes. Los refuerzos de las sesiones anteriores permanecen en Q005–006, Q013 y Q021–041.
+
+### 13. Bloque 1 - API Management (M03.06, M04.10)
+
+#### 042 - Diagnóstico y fundamentos
+
+**Pregunta:** ¿Qué entiendes por API Management y qué problema resuelve en una organización con múltiples sistemas y servicios REST?
+
+**Declaración:** conoce someramente el concepto, nunca lo ha utilizado; solicitó partir de los fundamentos.
+
+**Refuerzo conceptual:** API Management reúne capacidades para publicar, proteger, administrar, monitorear y gobernar el consumo y el ciclo de vida de APIs. Ante sistemas SAP y no SAP (por ejemplo, servicios Java o .NET), permite aplicar políticas comunes sin duplicar innecesariamente controles en cada implementación. No reemplaza la lógica de negocio ni elimina la necesidad de controles de seguridad internos.
+
+| Componente lógico | Propósito |
+|---|---|
+| API Gateway / Data Plane | Recibe solicitudes, aplica políticas de ejecución, dirige el tráfico al servicio backend y genera telemetría. |
+| Management Plane / Control Plane | Define y administra APIs, configuraciones, versiones, políticas y permisos. No es el componente que procesa cada solicitud del consumidor. |
+| Developer Portal | Descubrimiento, documentación y mecanismos de acceso o suscripción disponibles en la plataforma para consumidores de APIs. |
+| Observabilidad / analítica | Recopilación, procesamiento, almacenamiento y consulta de métricas y registros; puede combinar herramientas nativas y externas. |
+
+| Función o política | Finalidad |
+|---|---|
+| Autenticación y autorización | Validar la identidad y los permisos del consumidor; puede apoyarse en OAuth 2.0, tokens, certificados u otros mecanismos compatibles. |
+| Rate Limiting | Limitar frecuencia de peticiones; ayuda a proteger contra ráfagas y saturación. |
+| Quota | Limitar volumen acumulado de consumo en un período. |
+| Enrutamiento | Derivar una solicitud al backend correspondiente. |
+| Transformaciones | Ajustes de encabezados, solicitudes y respuestas cuando sean necesarios. |
+| Versionamiento y documentación | Administrar contratos y versiones y facilitar consumo por los clientes. |
+| Monitoreo | Observar solicitudes, latencia, errores y consumo. |
+
+La monitorización no se reduce a configurar políticas en el plano de control: el Gateway genera telemetría durante la ejecución; mecanismos de observabilidad recolectan y procesan esa información, y una interfaz administrativa permite consultarla. Según plataforma, puede integrarse con servicios externos para análisis y alertas. Se relacionó con Prometheus y Grafana como analogía de separación entre recopilación y visualización, no como componentes obligatorios.
+
+```mermaid
+flowchart TD
+    Admin["Administrador"] --> CP["Control Plane: APIs y políticas"]
+    CP -. "Configuración" .-> GW
+    Dev["Consumidor / proveedor"] --> GW["Data Plane: API Gateway"]
+    Portal["Developer Portal: documentación y acceso"] -.-> Dev
+    GW --> CPI["iFlow de SAP CPI"]
+    CPI --> ERP["SAP S/4HANA"]
+    GW --> NET["API REST .NET"]
+    GW --> T["Recopilar y almacenar telemetría"]
+    T --> Dash["Analítica y dashboards"]
+    T -. "Integración opcional" .-> Obs["Observabilidad externa"]
+```
+
+Representación lógica, no topología física de un fabricante. SAP Integration Suite ofrece API Management y Cloud Integration (CPI); Microsoft ofrece Azure API Management. Azure Monitor, Application Insights y Log Analytics son ejemplos revisados de herramientas relacionadas con observabilidad; la disponibilidad concreta depende de la configuración y producto.
+
+**API Management frente a CPI:**
+
+| Aspecto | API Management | CPI |
+|---|---|---|
+| Objetivo principal | Exposición, consumo y gobierno de APIs | Integración y mediación entre sistemas |
+| Controles | Políticas transversales de acceso, tráfico y consumo | Seguridad y tratamiento de flujos de integración |
+| Transformación | Adecuación de solicitudes y respuestas | Transformación de mensajes, patrones EIP y orquestación |
+| Relación | Puede publicar un endpoint HTTP de un iFlow o directamente una API backend compatible | Ejecuta las operaciones de integración que lo requieren |
+
+No son tecnologías excluyentes. El Gateway no necesita enviar todo el tráfico a CPI. Se estudiaron también productos equivalentes en su propósito general, como Apigee, Kong y Amazon API Gateway, sin asumir equivalencia exacta de capacidades.
+
+#### 043 - Distribución de responsabilidades
+
+**Pregunta:** S/4HANA y CPI; cinco proveedores externos requieren consultar stock con control individual de acceso, límites de consumo y monitorización. ¿Cómo incorporar API Management y qué responsabilidades asignar?
+
+**Respuesta del participante (síntesis):** CPI consulta stock al ERP; API Management controla accesos y cuotas por políticas. El control y consumo se consultan mediante el plano administrativo.
+
+**Evaluación:** correcto en la separación de responsabilidades. Se precisó que el plano de control configura, el plano de datos ejecuta y las herramientas de monitorización consultan la telemetría. El participante pidió profundizar en dónde reside la monitorización, aclarada en el refuerzo anterior.
+
+#### 044 - Rate Limiting y Quota
+
+**Pregunta:** Cada proveedor puede realizar 100 solicitudes por minuto y 50.000 por mes. ¿Qué política y finalidad corresponden a cada restricción?
+
+**Respuesta del participante:** Rate Limiting de 100 solicitudes por minuto y Quota de 50.000 al mes, aplicadas a cada proveedor.
+
+**Evaluación:** correcta selección; se complementó el objetivo de proteger frente a ráfagas y controlar consumo acumulado respectivamente. Debe identificarse al proveedor para contabilizar de forma individual, no global. Los números son supuestos del ejercicio, no límites reales de una plataforma.
+
+#### 045 - Acceso directo a un servicio backend
+
+**Pregunta:** Si una API de stock usa CPI y una API de clientes está implementada en .NET, ¿es necesario que esta última pase por CPI?
+
+**Respuesta del participante:** no, salvo que el proceso de integración lo requiera; API Management gestiona centralizadamente el ciclo de vida de las APIs.
+
+**Evaluación:** correcta y autónoma. Siempre que se cumplan conectividad, compatibilidad y seguridad, el Gateway puede invocar directamente la API .NET. Evitar un intermediario innecesario reduce complejidad, latencia potencial y puntos de fallo; aplicar KISS. CPI se justifica cuando aporta integración, transformación u orquestación.
+
+#### 046 - Evitar el bypass del Gateway
+
+**Pregunta:** Un proveedor descubre la URL original del servicio .NET y lo consume directamente. ¿Qué problema genera y cómo evitarlo?
+
+**Respuesta del participante:** se pierden las políticas de seguridad, cuotas, rate limiting y monitorización centralizadas de API Management, aunque el backend podría contar con sus propios controles; no se debe exponer públicamente el backend, sino restringir su acceso para consumo a través del Gateway.
+
+**Evaluación:** correcta y fundamentada. Refuerzo: red privada y restricciones de red/firewall, autenticación entre Gateway y backend mediante mTLS o tokens OAuth 2.0 según capacidades, defensa en profundidad. No asumir que el backend carece de protección ni eliminar autorización de negocio.
+
+#### Referencias de consulta del bloque 1
+
+- [SAP Integration Suite — documentación](https://help.sap.com/docs/integration-suite).
+- [Azure API Management — conceptos](https://learn.microsoft.com/es-es/azure/api-management/api-management-key-concepts).
+- [Monitorización de Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-use-azure-monitor).
+
+#### Cierre del bloque 1
+
+Objetivo conceptual alcanzado y cierre aprobado por el participante. Nivel provisional 2 (comprensión y aplicación con asistencia) para API Management; resolución autónoma de los escenarios finales de diseño y seguridad. M03.06 y M04.10 revisados, sin marcar completados. Sin experiencia práctica declarada; configuración, despliegue y pruebas diferidos a etapa 2. Prioridad de refuerzo inmediato baja.
+
+### 14. Bloque 2 - Azure, CI/CD y automatización (M10.05–M10.07)
+
+#### 047 - Conocimiento previo de servicios Azure para integración
+
+**Pregunta:** ¿Qué conocimientos o experiencia tienes con Logic Apps, Service Bus y Azure Functions?
+
+**Declaración:** sin experiencia práctica en estos servicios; solo nociones de Service Bus y Functions. Se solicitó comenzar desde fundamentos.
+
+**Refuerzo introductorio:**
+
+| Servicio | Problema que resuelve | Funcionamiento y relación con tecnologías conocidas |
+|---|---|---|
+| Logic Apps | Automatizar flujos de trabajo e integrar sistemas | Workflows activados por eventos o programación, con conectores, acciones y condiciones; analogía funcional con iFlows de CPI. |
+| Service Bus | Desacoplar productores y consumidores de mensajes | Colas para procesar mensajes y tópicos/suscripciones para distribuirlos; analogía con brokers de mensajería como RabbitMQ. |
+| Functions | Ejecutar código personalizado bajo demanda | Funciones activadas por HTTP, mensajes, eventos o programación; ejemplo de extensión de un flujo con lógica específica. |
+
+```mermaid
+flowchart TD
+    E["E-commerce: genera pedido"] --> Q["Service Bus: cola"]
+    Q --> LA["Logic Apps: coordina flujo"]
+    LA <-->|"Opcional: lógica personalizada"| F["Azure Functions"]
+    LA --> ERP["Interfaz del ERP S/4HANA"]
+```
+
+Ejemplo hipotético. Las analogías entre Logic Apps y CPI, Service Bus y Event Mesh/JMS, Functions y scripts de iFlows son funcionales, no equivalencias exactas. No es obligatorio incorporar todos los componentes.
+
+**Ajuste de alcance aprobado:** el participante cuestionó la relevancia de estos servicios: el aviso solo indica como conocimientos adicionales «Experiencia en Azure, CI/CD y automatización de procesos». No exige estos tres productos ni se confirmó su uso en Megacentro. La pregunta de validación originalmente planteada sobre una indisponibilidad del ERP y Service Bus quedó sin respuesta; no se acredita dominio. Se deja M10.07 revisado introductoriamente, pendiente de validación. Se reorientó el bloque hacia CI/CD, automatización y servicios que permiten relacionar la preparación con la experiencia real (App Service, Azure SQL, DevOps, configuración y secretos). La numeración Q048 se dedicó al diagnóstico de CI/CD.
+
+Referencias: [Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview), [Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview), [Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview).
+
+#### 048 - CI, Continuous Delivery y Continuous Deployment
+
+**Pregunta:** ¿Qué entiendes por CI/CD y cuáles son las diferencias entre CI, Continuous Delivery y Continuous Deployment? ¿Qué experiencia práctica tienes?
+
+**Respuesta inicial:** relacionó CI con integrar la solución en un repositorio y ejecutar pruebas; Deployment con el paso a producción manual o automático; desconocía Continuous Delivery. La experiencia práctica fue precisada en Q049–050.
+
+**Refuerzo:**
+
+| Práctica | Qué busca | Ejemplo |
+|---|---|---|
+| Continuous Integration | Integrar cambios frecuentemente y verificarlos automáticamente | Compilar, ejecutar pruebas y generar un artefacto; una revisión/merge puede requerir aprobación humana. |
+| Continuous Delivery | Mantener software validado y preparado para liberar a producción | Automatizar construcción, pruebas y preparación/despliegues previos; la decisión de producción puede ser manual. |
+| Continuous Deployment | Desplegar en producción automáticamente cada cambio que supera los controles establecidos | Sin aprobación manual por cada despliegue. |
+
+```mermaid
+flowchart TD
+    C["Código fuente versionado"] --> B["Build + pruebas"]
+    B --> A["Artefacto versionado"]
+    A --> QA["QA / Staging: despliegue y validación"]
+    QA --> G{"Estrategia de liberación"}
+    G -->|"Delivery: decisión humana"| AP["Aprobación"]
+    AP --> P["Producción"]
+    G -->|"Deployment: controles superados"| P
+```
+
+Un repositorio por ambiente no es requisito. Se distinguió código fuente de repositorio de artefactos versionados y se introdujo Build Once, Deploy Many. CI/CD no requiere una plataforma comercial: puede automatizarse mediante scripts.
+
+Referencia: [Microsoft Learn — Continuous Delivery](https://learn.microsoft.com/en-us/devops/deliver/what-is-continuous-delivery).
+
+#### 049 - Aprobación humana y estrategia de liberación
+
+**Pregunta:** Una integración de órdenes de compra a S/4HANA exige validación por QA y autorización del responsable antes del despliegue productivo. ¿Delivery o Deployment?
+
+**Respuesta:** Continuous Delivery, dado que no se requiere despliegue automático y debe existir validación por QA.
+
+**Evaluación:** correcta. El factor determinante es el requisito de autorización humana para producción; Continuous Deployment también puede aplicar controles automatizados de QA.
+
+**Experiencia declarada:** mantenimiento y operación de un flujo de CI/CD (Delivery) en Bash en Tecsal; no diseño desde cero.
+
+#### 050 - Experiencia real en Tecsal
+
+**Pregunta:** ¿Cómo funcionaba el flujo Bash mantenido y cuáles eran sus etapas automáticas y manuales?
+
+**Respuesta declarada:** compilación de código, pruebas unitarias y generación de un WAR; despliegue en QA y Staging; después de revisión y aprobación del stakeholder, ejecución manual del proceso de paso a producción.
+
+```mermaid
+flowchart LR
+    C["Código"] --> B["Compilación"]
+    B --> T["Pruebas unitarias"]
+    T --> W["WAR"]
+    W --> Q["QA"]
+    Q --> S["Staging"]
+    S --> A["Revisión y aprobación del stakeholder"]
+    A --> M["Invocación manual del paso a producción"]
+```
+
+Diagrama conceptual del flujo relatado. No se comprobó el código de scripts, los disparadores de integración ni la forma exacta de almacenar/promover artefactos, por lo que no se afirma que siguiera Build Once, Deploy Many.
+
+**Respuesta sugerida para entrevista:**
+
+> Tengo experiencia en la mantención y operación de procesos de CI/CD implementados mediante Bash. En Tecsal, el flujo contemplaba compilación, pruebas unitarias, generación del WAR y despliegue en QA y Staging. Tras validar y aprobar los cambios con el stakeholder, se ejecutaba manualmente el proceso de despliegue en producción.
+
+**Evaluación:** el relato es consistente con un flujo de automatización de CI y Continuous Delivery; no atribuir diseño original, implementación de Azure Pipelines ni métricas de resultados. El concepto de integración frecuente y sus disparadores queda sin verificación.
+
+#### 051 - Build Once, Deploy Many
+
+**Pregunta:** QA valida un WAR. ¿Recompilar para producción o promover el mismo WAR? ¿Qué riesgos aparecen al recompilar?
+
+**Respuesta:** utilizar el mismo WAR siguiendo Build Once, Deploy Many; si el repositorio cambió, podríamos desplegar código distinto.
+
+**Evaluación:** correcta, autónoma en el escenario. Incluso con el mismo commit, cambios en dependencias, herramientas y entorno pueden alterar el resultado. El principio reduce variabilidad al promover el mismo artefacto inmutable; versionar, registrar el commit de origen y verificar integridad (por ejemplo, SHA-256). No implica que el proceso descrito en Q050 implementara formalmente ese principio.
+
+#### 052 - Configuración por ambiente
+
+**Pregunta:** El mismo WAR opera en DEV, QA y PROD, con distintos endpoints, credenciales y niveles de logging. ¿Cómo resolver sin modificarlo o recompilarlo?
+
+**Respuesta:** variables de entorno.
+
+**Evaluación:** correcta, siempre que la aplicación esté preparada para leer la configuración externa. Ejemplos: DB_HOST, DB_NAME, LOG_LEVEL, SAP_ENDPOINT.
+
+| Mecanismo de Azure | Responsabilidad |
+|---|---|
+| App Service App Settings | Proporcionar configuración de ejecución a la aplicación; puede exponerse como variables de entorno. |
+| Azure App Configuration | Administración centralizada de configuración. |
+| Azure Key Vault | Gestión de secretos, claves y certificados. |
+| Managed Identity | Identidad administrada para autenticar el recurso frente a servicios compatibles con Microsoft Entra ID. |
+
+Referencia: [The Twelve-Factor App — Config](https://12factor.net/config).
+
+#### 053 - Gestión de secretos (Key Vault)
+
+**Pregunta:** Una API .NET en App Service necesita usuario y contraseña de BD. Un desarrollador propone almacenarlos en appsettings.json y versionarlos en Git privado. ¿Qué riesgos y solución propones?
+
+**Respuesta:** no almacenar credenciales de esa manera; usar Azure Key Vault o variables de entorno.
+
+**Evaluación:** propuesta correcta; faltó explicitar exposición a quienes tienen acceso al repositorio, persistencia en el historial, copias locales y artefactos, y dificultad de rotación. Las variables de entorno externalizan configuración, pero no constituyen por sí mismas un almacén de secretos con gobierno, auditoría y versionamiento. Se pueden combinar con Key Vault mediante referencias desde App Service.
+
+```mermaid
+flowchart LR
+    A["App Service / App Settings"] -->|"Managed Identity + token"| K["Key Vault: secretos"]
+    K -->|"Valor del secreto autorizado"| A
+    A -->|"Conexión a BD"| D["Azure SQL"]
+```
+
+La aplicación también puede acceder a Azure SQL mediante autenticación Entra ID y permisos apropiados, evitando credenciales de usuario y contraseña cuando se cumplen las condiciones.
+
+Referencia: [Key Vault References en App Service](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).
+
+#### 054 - Managed Identity y Azure RBAC
+
+**Pregunta inicial:** ¿Qué es Managed Identity y qué problema resuelve al acceder a Key Vault?
+
+**Respuesta inicial:** solicitó comenzar desde fundamentos.
+
+**Refuerzo:** una identidad administrada permite autenticar un recurso Azure ante servicios compatibles con Microsoft Entra ID sin que la aplicación administre un Client Secret. Azure gestiona las credenciales subyacentes. La aplicación o la plataforma obtiene un token y lo presenta a Key Vault; el servicio valida la identidad y la autorización.
+
+| Tipo | Ciclo de vida |
+|---|---|
+| System-assigned | Vinculada al recurso al que se habilita. |
+| User-assigned | Recurso independiente que puede asociarse a distintos recursos compatibles. |
+
+Autenticación identifica al solicitante; autorización determina qué operaciones puede efectuar. Habilitar la identidad no concede automáticamente permisos. Key Vault puede utilizar el modelo Azure RBAC; asignar permisos con mínimo privilegio.
+
+```mermaid
+sequenceDiagram
+    participant App as App Service
+    participant ID as Microsoft Entra ID
+    participant KV as Key Vault
+    App->>ID: Obtiene token mediante identidad administrada
+    ID-->>App: Token de acceso
+    App->>KV: Solicitud autenticada
+    KV->>KV: Validación de token y autorización
+    KV-->>App: Secreto si está autorizado
+```
+
+Flujo conceptual simplificado, sin representar los detalles del endpoint de identidad administrada.
+
+**Validación:** dos App Services, facturación y RRHH, necesitan acceder al mismo Key Vault pero solo a sus propios secretos. ¿Cómo garantizar separación?
+
+**Respuesta del participante:** configurar autorización con Azure RBAC.
+
+**Discusión y rectificación:** inicialmente se calificó como incompleta por no explicitar identidades independientes. El participante objetó que asumía que ambas aplicaciones tenían una identidad asignada. El asistente reconoció que el enunciado no precisaba ese supuesto y rectificó a respuesta correcta bajo esa condición. Desplegar un App Service no implica que tenga una Managed Identity habilitada. Con identidades independientes y RBAC como modelo del almacén, asignar a cada identidad únicamente el ámbito y rol que permiten sus secretos; en el escenario de un Key Vault compartido puede usarse el ámbito de secreto cuando corresponda. Como recomendación de diseño revisada, preferir Key Vault por aplicación y ambiente y permisos al nivel del almacén, reservando asignaciones individuales para escenarios específicos. Se mantiene comprensión conceptual con asistencia (nivel 2), sin configuración realizada.
+
+Referencias: [Managed Identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview), [Key Vault y RBAC](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide).
+
+#### 055 - Azure DevOps y Azure Pipelines
+
+**Pregunta:** ¿Qué conoces de Azure DevOps? ¿Qué servicios utilizaste profesionalmente o en laboratorio?
+
+**Declaración:** no lo ha implementado. Lo utilizó como desarrollador en Banco Santander, pero su funcionamiento era transparente; no atribuir diseño ni configuración de pipelines.
+
+**Refuerzo:** plataforma de servicios para gestionar el ciclo de vida del software.
+
+| Servicio | Responsabilidad |
+|---|---|
+| Azure Boards | Tareas, sprints, historias, bugs. |
+| Azure Repos | Repositorios de código (Git y TFVC). |
+| Azure Pipelines | Automatización de CI/CD. |
+| Azure Test Plans | Pruebas manuales y exploratorias, gestión de pruebas. |
+| Azure Artifacts | Paquetes y dependencias (NuGet, Maven, npm). |
+
+**Pipeline Artifacts** permite publicar artefactos generados por un pipeline, como el WAR; no confundir con Azure Artifacts como servicio de gestión de paquetes.
+
+| Concepto de Pipelines | Función |
+|---|---|
+| Pipeline / YAML | Definición versionable del flujo automatizado. |
+| Stage | Etapa lógica (Build, Deploy, etc.). |
+| Job | Conjunto de pasos; en jobs basados en agentes se ejecuta en un agente. |
+| Step | Tarea o script individual. |
+| Agent | Infraestructura de ejecución de jobs compatibles. |
+| Trigger | Evento que inicia el pipeline automáticamente. |
+| Environment | Representación de un destino de despliegue. |
+| Service Connection | Conexión autenticada a un servicio externo. |
+
+Se relacionó con el flujo Bash de Tecsal: código fuente → Build/Test/Package → Pipeline Artifact → QA/Staging → aprobación → producción. Se revisó la posibilidad de definir el pipeline con YAML y ejecutar scripts existentes. Los controles de aprobación de producción se asocian a Approvals and Checks de recursos/ambientes; los detalles concretos no se configuraron.
+
+Referencia: [Conceptos de Azure Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts).
+
+#### 056 - Migración de pipelines Bash a Azure DevOps
+
+**Pregunta:** ¿Es necesario reescribir todos los scripts Bash al migrar CI/CD a Azure DevOps? ¿Cómo abordarías la migración?
+
+**Respuesta inicial:** reescribiría todos los scripts, utilizándolos como base o apoyo durante la implementación.
+
+**Alternativa explicada por el asistente:** Azure Pipelines no exige reescritura; puede invocar scripts existentes, por ejemplo:
+
+```yaml
+steps:
+  - task: Bash@3
+    displayName: 'Compilar aplicación'
+    inputs:
+      targetType: 'filePath'
+      filePath: 'scripts/build.sh'
+```
+
+Posible estrategia: inventariar dependencias y responsabilidades, reutilizar scripts compatibles, reemplazar gradualmente por tareas nativas cuando aporte valor, validar y retirar el proceso anterior. Ejemplo ilustrativo, no ejecutado.
+
+**Objeción y rectificación:** el participante defendió reimplementar tomando los scripts como referencia, sin intervenirlos ni reutilizarlos, para preservar un mecanismo alternativo de contingencia intacto. El asistente aceptó la justificación y corrigió la evaluación: decisión técnicamente válida en una migración en paralelo; no es una exigencia del producto. Trade-off: mayor esfuerzo y necesidad de verificar equivalencia frente a independencia del proceso previo. La reutilización también es una alternativa viable si el respaldo permanece íntegro y se controlan dependencias. Mantener procedimiento de contingencia, pruebas y criterio de transición; no afirmar que esta migración se realizó.
+
+Referencia: [Azure Pipelines — Bash@3](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/bash-v3).
+
+#### 057 - Recuperación ante fallos de despliegue
+
+**Pregunta:** El pipeline despliega en producción, pero minutos después se detecta un error crítico no detectado por QA. ¿Qué mecanismos incorporarías para recuperar el servicio?
+
+**Respuesta del participante:** restaurar la versión anterior. En Tecsal se restauraba el WAR cuando cambios en la BD no afectaban la compatibilidad; si existían cambios incompatibles, la solución era corregir.
+
+**Evaluación:** correcta. Identificó la dependencia entre la versión de la aplicación y el esquema de BD. Rollback restaura una versión anterior compatible; roll forward despliega una corrección. Se distingue lo declarado en Tecsal de las recomendaciones generales. No se confirmó un procedimiento automatizado de reversión ni una restauración efectiva de BD.
+
+**Refuerzo preventivo:** conservar artefactos versionados, automatizar recuperación cuando sea viable, versionar migraciones, ejecutar health checks y smoke tests posteriores al despliegue, procurar migraciones retrocompatibles. En Azure App Service, Deployment Slots y Slot Swap pueden facilitar una reversión de aplicación en servicios/planes compatibles, pero no revierten automáticamente cambios de la BD externa.
+
+#### 058 - Expand and Contract: compatibilidad de base de datos
+
+**Pregunta:** V2 requiere renombrar una columna que V1 utiliza. ¿Cómo mantener la posibilidad de rollback de aplicación sin restaurar la BD?
+
+**Respuesta inicial:** no se le ocurrió una solución; solicitó refuerzo.
+
+**Patrón explicado:** Expand and Contract (o Parallel Change) introduce modificaciones de esquema en fases. Ejemplo hipotético: renombrar nombre a nombre_completo.
+
+| Fase | Operación | Criterio |
+|---|---|---|
+| Expand | Agregar nombre_completo sin eliminar nombre | V1 continúa operando sobre el esquema expandido. |
+| Migrate | Copiar datos existentes y sincronizar escrituras durante la transición; desplegar y validar V2 | V1 y V2 deben leer/escribir datos compatibles. Un trigger correctamente diseñado o estrategia equivalente puede ayudar a sincronizar. |
+| Contract | Retirar nombre y sincronización temporal | Solo cuando V2 esté estable, finalice el período de reversión y se verifique que ningún consumidor depende de la columna anterior. |
+
+```mermaid
+flowchart LR
+    A["Esquema: nombre"] --> B["Expand: nombre + nombre_completo"]
+    B --> C["Migrate: backfill y sincronización"]
+    C --> D["V2 validada; V1 compatible"]
+    D -->|"Rollback si falla"| C
+    D -->|"Fin de ventana de rollback"| E["Contract: retirar nombre"]
+```
+
+**Validación:** ¿Qué ocurre si se realiza la copia inicial, pero no se sincronizan ambas columnas durante la transición?
+
+**Respuesta:** los datos de la columna original dejarían de estar sincronizados. También advirtió que restaurar una BD desde un respaldo previo puede perder registros ingresados posteriormente.
+
+**Evaluación:** correcta tras el refuerzo. Se aclaró que el patrón busca mantener el esquema retrocompatible para restaurar solo la aplicación, evitando recuperar toda la BD. Por ejemplo, si se capturó un respaldo antes del despliegue y posteriormente se ingresaron 50 registros, restaurar exclusivamente ese respaldo omitiría dichos registros si no se recuperan mediante otro mecanismo. Con ambos esquemas compatibles y datos sincronizados, restaurar solo la aplicación no implica perder esos registros por esa operación. Escenario hipotético, no garantía de ausencia de pérdida.
+
+Riesgos: inconsistencias y concurrencia de escrituras, backfill y carga sobre BD, cambios irreversibles, nuevas semánticas que V1 no pueda interpretar y retirada prematura del esquema antiguo. La sincronización debe verificarse y la reversión requiere pruebas; Expand and Contract facilita el rollback, no lo garantiza por sí solo. Conocimiento inicial no demostrado y comprensión con asistencia después del ejercicio, con análisis crítico sobre integridad de datos.
+
+Referencia: [Martin Fowler — Parallel Change](https://martinfowler.com/bliki/ParallelChange.html).
+
+#### Cierre del bloque 2
+
+- M10.05 (CI/CD): fundamentos revisados, distinción Delivery/Deployment comprendida tras refuerzo; aplicación autónoma de Build Once, Deploy Many en Q051. Experiencia operativa declarada en Tecsal.
+- M10.06 (automatización): revisión y escenarios de migración, contingencia, recuperación y compatibilidad; diseño original y ejecución de un pipeline Azure DevOps no acreditados.
+- M10.07: introducción a Logic Apps, Service Bus y Functions, sin validación; profundidad reducida por ajuste aprobado del alcance. No se completó la pregunta introductoria original de Service Bus.
+- Configuración externa, Key Vault, Managed Identity/RBAC, Azure Pipelines y Expand and Contract: refuerzo conceptual, práctica posterior.
+- Rectificaciones Q054 y Q056 preservadas. No asignar nivel integral de Azure ni asumir que el participante implementó productos por haber explicado conceptos.
+- Cierre aprobado por el participante; no se realizaron laboratorios.
+
+### 15. Corte parcial de sesión 003
+
+- 17 preguntas numeradas trabajadas (Q042–058); dos bloques cerrados con aprobación.
+- API Management: 45 min presupuestados. El asistente reportó 63 min de reloj y el participante aclaró que los 18 min adicionales correspondían a tiempos muertos, no estudio. Es una estimación basada en esa aclaración, no cronometraje independiente. No se midió el tiempo efectivo del bloque Azure/CI/CD.
+- El participante solicitó realizar este corte documental antes de continuar para no acumular información. M00 permanece en curso.
+- Revisar ROADMAP.md y SKILLS_MATRIX.md para el seguimiento. Próximo punto: investigación de Megacentro (M13.01), Q059 sobre desafíos potenciales de integración desde la perspectiva del negocio. Se presentó una introducción y se planteó la pregunta, pero el participante decidió pausar para documentar; no se evaluó ni aprobó el bloque.
+- Las referencias técnicas son las utilizadas durante las explicaciones, para consulta posterior; este corte no acredita verificación práctica ni una nueva comprobación de cada versión, enlace o plan comercial.
