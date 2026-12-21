@@ -813,13 +813,13 @@ Objetivo conceptual alcanzado y evaluación aprobada. Power BI nivel 2 con asist
 
 ---
 
-## Sesión 003 - Refuerzo de brechas técnicas (corte parcial)
+## Sesión 003 - Refuerzo de brechas técnicas y simulación de entrevista
 
 - **Fecha:** 20 de diciembre de 2026.
 - **Etapa:** 1 - Preparación entrevista Megacentro.
-- **Alcance cerrado con aprobación:** API Management (Q042–046) y Azure/CI/CD (Q047–058).
-- **Estado:** sesión 003 en curso; investigación de Megacentro y simulación pendientes. El primer escenario de investigación (Q059) se planteó, pero aún no fue respondido.
-- **Objetivo:** comprender y explicar tecnologías relevantes para el cargo, resolver escenarios conceptuales y defender experiencia real en automatización. No se realizaron laboratorios ni se acreditaron nuevas implementaciones productivas.
+- **Alcance cerrado con aprobación:** API Management (Q042–046), Azure/CI/CD (Q047–058), investigación de Megacentro (Q059–062) y simulación escrita de entrevista (Q063–070, incluido Q068.1).
+- **Estado:** sesión 003 cerrada con aprobación del participante. El repaso final y las preguntas al entrevistador son la siguiente actividad.
+- **Objetivo:** comprender y explicar tecnologías relevantes para el cargo, resolver escenarios conceptuales, defender experiencia real en automatización y practicar respuestas para la entrevista. No se realizaron laboratorios ni se acreditaron nuevas implementaciones productivas; la simulación fue escrita.
 - **Criterio documental solicitado:** cuando se declara desconocimiento o experiencia limitada, conservar explicaciones suficientes para repasar autónomamente: propósito, componentes, funcionamiento, escenarios, relación con tecnologías conocidas, preguntas, respuestas, correcciones, referencias y pendientes. Los refuerzos de las sesiones anteriores permanecen en Q005–006, Q013 y Q021–041.
 
 ### 13. Bloque 1 - API Management (M03.06, M04.10)
@@ -1210,3 +1210,285 @@ Referencia: [Martin Fowler — Parallel Change](https://martinfowler.com/bliki/P
 - El participante solicitó realizar este corte documental antes de continuar para no acumular información. M00 permanece en curso.
 - Revisar ROADMAP.md y SKILLS_MATRIX.md para el seguimiento. Próximo punto: investigación de Megacentro (M13.01), Q059 sobre desafíos potenciales de integración desde la perspectiva del negocio. Se presentó una introducción y se planteó la pregunta, pero el participante decidió pausar para documentar; no se evaluó ni aprobó el bloque.
 - Las referencias técnicas son las utilizadas durante las explicaciones, para consulta posterior; este corte no acredita verificación práctica ni una nueva comprobación de cada versión, enlace o plan comercial.
+
+### 16. Bloque 3 - Investigación de Megacentro (M13.01)
+
+#### Antecedentes de negocio verificables
+
+Megacentro se dedica al desarrollo y arrendamiento de infraestructura inmobiliaria industrial. Su sitio corporativo informa presencia en Chile, Perú y Estados Unidos, más de 2.000 empresas clientes y más de 1,9 millones de m² de superficie arrendable. Sus soluciones incluyen bodegas logísticas, bodegas flexibles y proyectos a medida (Build to Suit). Su memoria anual 2025 incluye también minibodegas y otros espacios y servicios asociados. Las cifras corresponden a lo comunicado por la empresa, no a mediciones propias.
+
+La memoria anual 2025 informa la venta de la totalidad de las participaciones en Megalogística SpA y Mega Frío Chile SpA durante 2025. No confundir el arrendamiento de infraestructura con la prestación directa de servicios logísticos de esas antiguas filiales.
+
+Fuentes consultadas:
+- [Megacentro — sitio corporativo](https://www.megacentro.com/): soluciones, presencia y dimensiones declaradas.
+- [Megacentro — Memoria Anual 2025](https://www.megacentro.com/app/uploads/2026/04/Memoria-2025_Megacentro-1.pdf), pp. 9, 177 y 196: modelo de negocio y desinversiones.
+
+**Límite:** el descriptor del cargo menciona SAP y tecnologías de integración/datos, pero no confirma una arquitectura interna específica, versiones, CRM, interfaces, productos desplegados ni incidentes reales. Los escenarios siguientes son hipotéticos.
+
+Posibles ámbitos a explorar (inferencias, no implementaciones confirmadas):
+
+| Área | Necesidad potencial de integración |
+|---|---|
+| Comercial | Clientes, cotizaciones y contratos de arrendamiento. |
+| Finanzas | Facturación, cuentas por cobrar, pagos y conciliación. |
+| Operaciones | Ocupación, control de acceso, mantenimiento y administración de recursos. |
+| Gerencia | Indicadores y consolidación de información de centros y sociedades. |
+| Operaciones internacionales | Consolidación financiera y tratamiento de diferencias entre países. |
+
+#### 059 - Comprensión del negocio
+
+**Pregunta:** considerando los centros inmobiliarios industriales, contratos, clientes y presencia internacional, ¿qué desafíos de integración podría enfrentar la organización?
+
+**Respuesta del participante:** gestión de la relación con clientes y contratos; administración de recursos, ventas, compras, finanzas y operación, considerando la cantidad de clientes declarada.
+
+**Evaluación:** identificó áreas fundamentales desde la perspectiva de negocio. Se complementó con desafíos concretos de integración: consistencia de datos de clientes y contratos, intercambio automatizado, trazabilidad, continuidad y consolidación de indicadores entre centros, sociedades y países.
+
+#### 060 - Integración CRM–ERP y resiliencia
+
+**Escenario inicial:** un contrato formalizado en un CRM debe incorporarse a un ERP SAP S/4HANA para gestionar facturación. Se preguntó cómo diseñar la integración y considerar aspectos funcionales y técnicos.
+
+**Respuesta inicial:** declaró desconocer el funcionamiento específico del CRM y el ERP. Asoció la formalización de contratos con la creación de cuentas contables para registrar movimientos.
+
+**Refuerzo funcional:**
+
+| Sistema | Propósito general |
+|---|---|
+| CRM (Customer Relationship Management) | Administrar relaciones comerciales, clientes, oportunidades y cotizaciones. La responsabilidad sobre contratos depende de la arquitectura. |
+| ERP (Enterprise Resource Planning) | Integrar procesos de negocio y recursos, tales como ventas, compras, inventario, facturación y finanzas. |
+
+Ejemplo hipotético: una bodega arrendada requiere gestionar cliente, condiciones contractuales, periodicidad del cobro, facturación, registro de cuentas por cobrar, pagos y conciliación. En general no se abre una cuenta del libro mayor por cada contrato; el detalle se registra sobre cuentas y documentos según el diseño funcional. Los procesos y el momento del registro deben corroborarse con los especialistas SAP y de negocio.
+
+```mermaid
+flowchart LR
+    A["CRM: cliente y contrato"] --> B["CPI: transformación e integración"]
+    B --> C["ERP: condiciones contractuales"]
+    C --> D["Facturación y cuentas por cobrar"]
+    D --> E["Pagos y conciliación"]
+```
+
+**Pregunta reformulada:** el CRM formaliza un contrato, pero el ERP está temporalmente indisponible. ¿Cómo asegurar su incorporación posterior sin pérdida ni duplicaciones?
+
+**Respuesta:** diseñar un iFlow de CPI con cola de mensajes persistente y patrón de idempotencia mediante Data Store y claves idempotentes.
+
+**Evaluación:** aplicación autónoma de principios de integración. La cola desacopla temporalmente los sistemas y permite procesar/reintentar cuando el ERP se recupera. Debe existir una clave de negocio estable y verificarse la idempotencia en el receptor, pues si el ERP confirma una operación pero se pierde su respuesta, el Data Store de CPI por sí solo no asegura ausencia de duplicados. Diseñar aceptación durable del evento, reintentos, gestión de mensajes fallidos, trazabilidad y reconciliación para el flujo extremo a extremo; estos puntos son complementos técnicos, no garantías derivadas automáticamente de usar una cola. No se ejecutó una implementación.
+
+#### 061 - Levantamiento de información
+
+**Pregunta:** al incorporarte como líder técnico, ¿con quién te reunirías y qué información solicitarías antes de modernizar integraciones SAP?
+
+**Respuesta del participante:**
+1. Dueños de negocio comercial, financiero y operacional: dolores diarios, procesos principales y necesidades de integración.
+2. Equipo SAP: versión del ERP, interfaces existentes y restricciones.
+3. Arquitectura: tecnologías autorizadas y estándares.
+4. Desarrollo: mecanismos de integración, dependencias y restricciones.
+5. Mesa de soporte: incidentes recurrentes en operación.
+
+**Evaluación:** correcta, estructurada, centrada primero en el negocio. Se complementó con infraestructura y seguridad (redes, disponibilidad, accesos, políticas), y jefatura (presupuesto, plazos, prioridades y objetivos). Entregables sugeridos: inventario de integraciones, diagnóstico AS-IS y propuesta TO-BE, con riesgos y prioridades.
+
+**Nivel provisional:** 4, limitado al razonamiento y diseño del escenario; no certifica dominio integral ni ejecución real en Megacentro.
+
+#### 062 - Priorización de iniciativas
+
+**Escenario:** fallos recurrentes de facturación con SAP; integraciones legadas difíciles de mantener pero estables; nuevas solicitudes comerciales. Equipo de tres desarrolladores y recursos limitados.
+
+**Respuesta del participante:**
+
+| Prioridad propuesta | Fundamento |
+|---|---|
+| 1. Estabilizar facturación | Afecta el núcleo del negocio y su continuidad. |
+| 2. Nuevas integraciones comerciales | Aportan valor y pueden mejorar procesos operacionales. |
+| 3. Modernizar integraciones legadas | Mejora mantenibilidad y reduce deuda técnica; actualmente estables. |
+
+**Evaluación:** correcta bajo las condiciones del escenario. Se aclaró que la deuda técnica puede amenazar la continuidad futura aunque no existan incidentes en el presente; evaluar su riesgo, criticidad y costo antes de postergarla. Validar las prioridades con gerencia considerando impacto, urgencia, riesgo, esfuerzo y recursos.
+
+**Nivel provisional:** 4, limitado a la justificación de la priorización.
+
+#### Cierre del bloque 3
+
+- Cierre aprobado (Q059–062). M13.01 finalizado dentro del alcance de investigación previa a la entrevista.
+- Comprensión del modelo de negocio, necesidades potenciales, levantamiento y priorización de iniciativas demostrados en contexto de preparación; conocimiento funcional CRM/ERP/SAP por reforzar posteriormente.
+- Ninguna suposición de arquitectura o estado operacional de Megacentro constituye un hecho confirmado.
+
+### 17. Bloque 4 - Simulación de entrevista (M12, M13.05–08)
+
+Simulación escrita, una pregunta por vez, con correcciones y, cuando el participante las solicitó, orientación antes de responder. Las respuestas sugeridas son guías de comunicación, no guiones para memorizar. Los tiempos recomendados de respuesta no se midieron. No se evaluó entonación, expresión verbal ni lenguaje corporal.
+
+#### 063 - Presentación profesional
+
+**Pregunta:** cuéntanos brevemente tu trayectoria y cómo se relaciona con el cargo de Líder Técnico de Integraciones.
+
+**Estructura de respuesta:** identidad profesional (aprox. 15 s), trayectoria y liderazgo (20 s), experiencias relevantes (50 s) y motivación (20 s); estimación orientativa de 105 s, ajustar según ritmo real.
+
+**Respuesta del participante:** ingeniero en Computación de la Universidad de La Serena, más de 20 años de desarrollo, integración y modernización; coordinación técnica en salud, RRHH, logística y banca. Destacó Nissan Argentina, portal de pagos Ultramar y Tecsal. Declaró el uso en Ultramar de infraestructura Azure IaaS sobre Linux según estándares de Arquitectura. Explicó que la estandarización de información logística de Nissan apoyaba el pronóstico comercial y el seguimiento de órdenes; detalló objetivo de actualización tecnológica y optimización de costos de Ultramar, y alcance de la plataforma de salud e integraciones en más de 30 clientes.
+
+**Evaluación:** relato centrado en valor de negocio; identidad, experiencia y liderazgo claros. Mejorar síntesis y cierre de motivación; precisar que en Nissan se estandarizó la información logística, no atribuir transformación de todo el proceso productivo. No afirmar ahorros o resultados medidos que no han sido aportados.
+
+**Presentación ajustada solicitada por el participante para este resumen:**
+
+> Soy ingeniero en Computación de la Universidad de La Serena, con más de 20 años de experiencia en desarrollo de software, integración de sistemas y modernización de soluciones tecnológicas. He combinado el trabajo técnico con la coordinación y liderazgo de equipos en sectores como salud, recursos humanos, logística y banca.
+>
+> Dentro de mis experiencias destacaría un proyecto en Nissan Argentina, donde trabajamos con SAP BTP, Cloud Integration, CAP y HANA para estandarizar y centralizar información logística desde las plantas de producción hasta los mercados sudamericanos. Esto permitió apoyar el pronóstico de tiempos de entrega y el seguimiento de órdenes de vehículos.
+>
+> También participé y lideré técnicamente la modernización del portal de pagos de Ultramar hacia Microsoft Azure, sobre infraestructura Linux IaaS y siguiendo los estándares de Arquitectura. Migramos la plataforma, la base de datos y la integración bancaria, con el objetivo de actualizar la solución y optimizar los costos operacionales.
+>
+> Más recientemente lideré técnicamente una plataforma de agendamiento y gestión clínica utilizada por más de 30 clientes, integrada con laboratorios, sistemas radiológicos, ERP y sistemas de reportería, mediante distintos protocolos según las necesidades de cada cliente.
+>
+> Me interesa este cargo porque combina la integración de sistemas empresariales, la modernización tecnológica y el liderazgo técnico, manteniendo una participación activa en el diseño e implementación de soluciones.
+
+**Anclas para el repaso:** identidad → Nissan (SAP y trazabilidad) → Ultramar (modernización y Azure) → Tecsal (integraciones, clientes y operación) → motivación. Usar lenguaje colaborativo («trabajamos», «logramos», «me tocó liderar») y destacar aportes verificables.
+
+#### 064 - Experiencia y competencias SAP
+
+**Pregunta:** ¿cuál es tu nivel de dominio del ecosistema SAP y cómo abordarías un proyecto S/4HANA?
+
+**Respuesta del participante tras guía:** experiencia de integración y desarrollo de nuevas funcionalidades sobre BTP (CPI, CAP, HANA en Nissan); conocimiento de S/4HANA y mecanismos OData, IDoc, RFC y BAPI; trabajo previo con especialistas para conocer negocio e interfaces y diseñar soluciones seguras, funcionales y escalables.
+
+**Respuesta ajustada:**
+
+> Mi experiencia en SAP está relacionada principalmente con el desarrollo de procesos de integración y nuevas funcionalidades sobre SAP BTP. En Nissan Argentina trabajé con SAP Cloud Integration, CAP y HANA para integrar y centralizar información logística.
+>
+> Respecto a S/4HANA, conozco conceptualmente sus principales funcionalidades y mecanismos de integración, como OData, IDoc, RFC y BAPI, aunque no tengo experiencia directa implementando integraciones con ese ERP.
+>
+> Para abordar nuevos proyectos, comenzaría trabajando con los especialistas funcionales y técnicos de SAP para comprender los procesos de negocio y las interfaces disponibles. A partir de ese conocimiento, utilizaría mi experiencia en integración empresarial para diseñar soluciones seguras, mantenibles y escalables que aporten valor al negocio.
+
+**Evaluación:** adecuada tras guía, precisar el alcance conceptual de S/4HANA y la denominación SAP Cloud Integration (CPI). No atribuir experiencia funcional ni implementaciones no realizadas.
+
+#### 065 - Liderazgo y resolución de discrepancias
+
+**Pregunta:** ¿cómo abordarías una propuesta técnica diferente de la tuya por parte de un miembro del equipo?
+
+**Respuesta del participante:** escuchar primero, evaluar alternativas con criterios de costos, performance, escalabilidad, mantenibilidad y complejidad; destacar aspectos positivos y comunicar desventajas constructivamente.
+
+**Respuesta ajustada:**
+
+> Primero escucharía al integrante del equipo para comprender su propuesta y los fundamentos de sus decisiones. Posteriormente, evaluaríamos ambas alternativas utilizando criterios objetivos, como costos, rendimiento, escalabilidad, mantenibilidad y complejidad.
+>
+> Procuraría destacar los aspectos positivos de su propuesta y conversar constructivamente sobre las posibles desventajas. Si su solución resulta más adecuada, no tendría inconvenientes en adoptarla.
+>
+> Mi objetivo no es imponer mi criterio por mi posición de líder técnico, sino lograr que el equipo adopte la solución que mejor responda a las necesidades del negocio.
+
+**Evaluación:** escucha activa, criterio técnico y comunicación constructiva. Complemento: evaluar imparcialmente ambas propuestas y aceptar cambiar de opinión; no presuponer superioridad de la alternativa propia.
+
+#### 066 - Plazos no realistas y negociación
+
+**Pregunta:** la gerencia solicita una integración crítica en un plazo técnicamente inviable. ¿Cómo manejarías la situación y protegerías al equipo?
+
+**Respuesta del participante tras guía:** estimar complejidad, riesgos y tiempos con el equipo; comunicar a gerencia estimaciones y riesgos; proponer entregas incrementales, deuda técnica con compromiso de pago; ante urgencia normativa evaluar nuevos recursos; buscar acuerdos sin deteriorar calidad o sobrecargar al equipo.
+
+**Respuesta ajustada:**
+
+> Primero analizaría el requerimiento junto con el equipo para estimar su complejidad, riesgos y tiempos de implementación.
+>
+> Posteriormente, conversaría con la gerencia para presentar nuestra estimación y explicar los riesgos asociados al plazo solicitado.
+>
+> Propondría alternativas, como una entrega incremental de las funcionalidades críticas. Si fuera necesario asumir deuda técnica, procuraría que quedara identificada y que existiera un compromiso para abordarla posteriormente.
+>
+> Ante una urgencia normativa, también evaluaría si incorporar recursos adicionales permitiría reducir efectivamente los plazos.
+>
+> Mi objetivo sería alcanzar un acuerdo que satisfaga las necesidades del negocio, preserve la calidad de la solución y evite sobrecargar al equipo.
+
+**Evaluación:** adecuada, reconoce urgencias normativas y deuda técnica explícita. Incorporar personal adicional no garantiza reducción de plazos; evaluar onboarding, coordinación y dependencias. Cualquier deuda asumida requiere alcance, riesgos, responsable y compromiso de resolución; no omitir controles indispensables.
+
+#### 067 - Adaptabilidad: SAP Datasphere y Power BI
+
+**Pregunta:** ¿qué experiencia tienes con ambas herramientas y cómo abordarías un proyecto que las requiera?
+
+**Respuesta del participante:** sin experiencia práctica en Datasphere; comprende su propósito de integrar, modelar, catalogar y gobernar datos. Sin desarrollo directo con Power BI; conoce el propósito de dashboards y ha desarrollado cubos OLAP para organismos públicos.
+
+**Respuesta ajustada:**
+
+> No tengo experiencia práctica con SAP Datasphere, pero conozco sus fundamentos y capacidades de integración, modelamiento, catalogación y gobierno de datos.
+>
+> Respecto a Power BI, conozco sus principales funcionalidades y componentes, aunque no he desarrollado reportes directamente con esta herramienta. Anteriormente he trabajado en proyectos de inteligencia de negocios para organismos públicos, desarrollando procesos ETL, modelos dimensionales, cubos OLAP y reportes mediante SSIS, SSAS y SSRS.
+>
+> Para abordar un proyecto con estas tecnologías, aprovecharía mis conocimientos previos de arquitectura de datos, complementándolos con documentación oficial, apoyo de especialistas y pruebas de concepto para validar la solución.
+
+**Evaluación:** honesta, conocimiento conceptual y experiencia transferible. Se complementó cómo abordaría el nuevo proyecto; no equiparar herramientas ni inferir dominio práctico. Los detalles del CV se mantienen como experiencia declarada.
+
+#### 068 - Resolución de incidentes críticos
+
+**Pregunta original:** narrar una situación real de producción, con enfoque técnico y de liderazgo. El participante pidió una guía. Se propuso STAR (Situation, Task, Action, Result) y recuperar una experiencia real de Tecsal, Nissan, BancoEstado o Banco de Chile. No se confirmó un incidente específico para narrar en primera persona; el participante prefirió resolver un escenario hipotético.
+
+**Escenario hipotético planteado por el participante:** un cambio posterior causa emisión duplicada de documentos tributarios al enviar órdenes de compra.
+
+**Respuesta inicial:** identificar el problema a partir de antecedentes de negocio/mesa de ayuda; obtener logs; analizar posibilidad de respuesta funcional y trazas; evaluar corrección rápida; si no es viable, hacer rollback; en caso contrario aplicar corrección mediante CI/CD; avisar al usuario para validar.
+
+**Evaluación y refuerzo:** diagnóstico, recuperación y validación identificados correctamente. Incorporar contención temprana del flujo afectado, evaluación de alcance, prioridad y comunicación, reconciliación de operaciones ya ejecutadas y RCA. Los duplicados pueden ser errores de lógica o reintentos sin excepción; el rollback de la aplicación no revierte automáticamente operaciones consumadas.
+
+**Respuesta ajustada para un escenario hipotético:**
+
+> Mi primera prioridad sería contener el incidente y evitar que continúe afectando al negocio. Coordinaría con el equipo el diagnóstico mediante los antecedentes proporcionados por los usuarios, los registros de ejecución y la revisión de los cambios recientes.
+>
+> Dependiendo de la complejidad y del impacto, evaluaría aplicar una corrección mediante el proceso de CI/CD o realizar un rollback hacia una versión estable.
+>
+> Posteriormente, coordinaría con el área de negocio la identificación y regularización de las operaciones afectadas, validaría la recuperación del servicio y realizaría un análisis de causa raíz para evitar que el incidente vuelva a ocurrir.
+
+**Importante:** no presentar este escenario como un incidente vivido, ni inventar resultados o métricas. Si el entrevistador pide un caso real, recuperar uno confirmado con STAR; aún pendiente de reconstruir.
+
+##### 068.1 - Recuperación funcional y regularización de duplicados
+
+**Pregunta complementaria:** tras rollback exitoso, se emitieron 20 documentos tributarios duplicados. ¿Cerrarías el incidente?
+
+**Respuesta:** no, debe regularizarse la situación; propuso eliminar las duplicaciones y posteriormente sugirió evaluar notas de crédito.
+
+**Evaluación:** correcta distinción entre recuperación técnica y resolución funcional. Los documentos efectivamente emitidos deben regularizarse con responsables contables y funcionales, conservando la trazabilidad; no asumir que una eliminación directa de la BD basta. En el supuesto particular de facturas electrónicas chilenas aceptadas por el SII, la regularización de anulación se realiza mediante nota de crédito electrónica según las condiciones pertinentes. Otros tipos de DTE o estados de emisión pueden requerir otro procedimiento; verificar con los responsables tributarios.
+
+Fuente de consulta: [SII — ¿Es posible anular DTE ya emitidos?](https://www.sii.cl/preguntas_frecuentes/factura_electronica/001_003_2167.htm) y [SII — Nota de crédito de anulación](https://www.sii.cl/destacados/factura_electronica/guias_ayuda/nota_credito_anular_fe.htm).
+
+#### 069 - Fortalezas y aspectos por mejorar
+
+**Pregunta:** ¿cuáles son tus fortalezas y qué competencias necesitas seguir desarrollando?
+
+**Respuesta declarada:** capacidad de adaptación a equipos, aprendizaje de herramientas, análisis, investigación de causas y búsqueda de soluciones. Desea fortalecer la proactividad al establecer vínculos en equipos nuevos.
+
+**Fortalezas — respuesta ajustada:**
+
+> Considero que mis principales fortalezas son mi capacidad de adaptación a diferentes equipos de trabajo y entornos tecnológicos, mi autonomía para aprender nuevas herramientas y mi capacidad de análisis.
+>
+> Me gusta comprender los problemas, investigar sus causas y evaluar alternativas antes de tomar una decisión. También considero importante compartir conocimientos con el equipo y aprender de las experiencias de los demás.
+
+**Aspectos por mejorar — respuesta ajustada:**
+
+> Soy una persona algo reservada cuando me incorporo a un equipo nuevo. Inicialmente me tomo un tiempo para conocer a las personas y establecer confianza.
+>
+> Es un aspecto que quiero seguir desarrollando, procurando ser más proactivo al establecer relaciones, generar espacios de conversación y fortalecer la comunicación interpersonal.
+
+**Evaluación:** formulación aprobada por el participante. Transmite autoconocimiento y voluntad de mejora sin exponer antecedentes personales innecesarios. Ser reservado no equivale a carecer de capacidad de liderazgo; la comunicación interpersonal efectiva permanece como objetivo de desarrollo.
+
+#### 070 - Motivación por el cargo
+
+**Pregunta:** ¿por qué postulaste a Megacentro y por qué este cargo es adecuado para esta etapa de tu trayectoria?
+
+**Respuesta del participante:** combina aplicar conocimientos adquiridos durante su carrera con liderazgo técnico; interés en resolver diversidad de problemas utilizando distintas herramientas, conocimiento de negocio e interacción con equipos multidisciplinarios.
+
+**Respuesta ajustada:**
+
+> Al conocer el cargo, me pareció interesante porque combina la aplicación de los conocimientos técnicos adquiridos durante mi trayectoria con responsabilidades de liderazgo técnico.
+>
+> Me motiva la diversidad de desafíos que puede presentar una organización como Megacentro, donde es necesario comprender distintos procesos de negocio, evaluar alternativas tecnológicas y trabajar con equipos multidisciplinarios.
+>
+> Considero que es una oportunidad para aportar desde mi experiencia profesional y, al mismo tiempo, continuar desarrollando mis competencias.
+
+**Evaluación:** motivación coherente con su trayectoria y preferencia por liderazgo técnico con participación activa en diseño e implementación, sin afirmar conocimiento interno de la empresa.
+
+#### Cierre de la simulación
+
+| Dimensión | Evaluación cualitativa de las respuestas escritas |
+|---|---|
+| Presentación profesional | Muy buena; comunica contexto y valor de negocio. Reforzar síntesis. |
+| Razonamiento técnico | Muy bueno en escenarios discutidos; brechas específicas reconocidas. |
+| Orientación al negocio | Muy buena; criterios de priorización y continuidad. |
+| Liderazgo técnico | Muy bueno en escenarios; colaboración, riesgos, negociación y equipo. |
+| Comunicación escrita | Buena; se realizaron ajustes de estructura y terminología. |
+| Empatía y colaboración | Buen enfoque expresado en escenarios, no comportamiento observado en entrevista real. |
+| Honestidad respecto a brechas | Muy buena; distinguir conocimiento conceptual de experiencia práctica. |
+
+La mayoría de las respuestas de simulación se formularon después de guía o recibieron ajustes; no se trata de una prueba autónoma ni de una evaluación oral. No se anticipa el resultado de la entrevista real.
+
+### 18. Cierre de sesión 003
+
+- **Cerrada con aprobación del participante.** Q042–070: 29 preguntas numeradas, más el complemento Q068.1.
+- Bloques completados para la preparación inmediata: API Management, Azure/CI/CD y automatización, investigación de Megacentro y simulación escrita. No se acreditan nuevas implementaciones ni certificación de dominio práctico.
+- Conservar ajuste de alcance Q047 y rectificaciones Q054 y Q056, así como el cierre de la investigación y el discurso profesional ajustado pedido expresamente por el participante.
+- Mantener distinción entre escenarios hipotéticos y experiencias declaradas. En Q068 sigue pendiente recuperar un incidente real para STAR, si se necesita en entrevista.
+- **Siguiente sesión:** repaso final, preparación de preguntas al entrevistador y, si hay disponibilidad, ensayo oral breve (M13.09–10, antes de la entrevista del lunes 21 a las 16:30). El presupuesto restante se mantiene en ROADMAP.md; no fue cronometrado el tiempo efectivo de todos los bloques de esta sesión.

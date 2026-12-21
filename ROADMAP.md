@@ -27,7 +27,7 @@ Los cambios de estado requieren evidencia y aprobación del participante. El det
 - Entrevista: 21 de diciembre de 2026, 16:30 horas.
 - Objetivo: repasar y defender competencias declaradas en el CV, recuperar experiencias reales, reforzar brechas de mayor impacto y practicar comunicación técnica.
 - Alcance: preparación focalizada para Líder Técnico de Integraciones; no certificación ni formación desde cero como arquitecto.
-- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesiones 001 y 002 cerradas; preguntas 001–058 trabajadas; sesión 003 en curso, bloques API Management y Azure/CI/CD cerrados).
+- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesiones 001–003 cerradas con aprobación; preguntas 001–070 trabajadas, más complementos Q007, Q023 y Q068.1; repaso final pendiente).
 
 ### Etapa 2 - Consolidación de competencias y deudas técnicas
 
@@ -107,6 +107,18 @@ Cerrados con aprobación los bloques API Management (Q042–046) y Azure, CI/CD 
 
 Cálculo del presupuesto restante: 270 min del corte previo menos 45 min de API Management y 60 min de Azure/CI/CD = 165 min (2 h 45 min). No equivale a tiempo real medido. Para API Management se reportaron 63 min de reloj y el participante aclaró que los 18 min adicionales fueron tiempos muertos; no se midió independientemente el estudio. La duración efectiva de Azure/CI/CD no fue registrada. Mantener bloques guiados de hasta 30 min, descansos y ajuste de alcance acordado; no acumular actividades como obligación.
 
+#### Corte de avance — cierre de sesión 003 (20 de diciembre)
+
+Se cerraron los cuatro bloques aprobados de la sesión 003: API Management (Q042–046), Azure/CI/CD (Q047–058), investigación de Megacentro (Q059–062) y simulación escrita de entrevista (Q063–070, complemento Q068.1). La investigación corporativa se apoyó en fuentes oficiales y se distinguieron hipótesis de arquitectura de hechos confirmados. Se preservaron las rectificaciones y el ajuste de alcance del corte parcial; se incorporaron el discurso profesional y las respuestas ajustadas para el repaso.
+
+| Día | Actividad pendiente | Estimación según plan aprobado |
+|---|---|---:|
+| Lunes 21 | Repaso final y preparación de preguntas al entrevistador (M13.09–10) | 45 min |
+| | **Total estimado pendiente** | **45 min** |
+| Lunes 21 | Entrevista Megacentro | 16:30 |
+
+Cálculo: 165 min pendientes del corte anterior menos 30 min presupuestados para investigación y 90 min para simulación = 45 min. No constituye medición de estudio efectivo; la duración real de esos bloques no se registró. La simulación fue escrita, con orientación solicitada y evaluación cualitativa; no valida expresión oral, lenguaje corporal ni desempeño ante entrevistador real. El repaso final puede incluir un breve ensayo oral y recuperar un incidente real para Q068 si aporta valor, sin prolongar innecesariamente la preparación. Mantener bloques guiados de hasta 30 min y descansos.
+
 ### 4.2. Prioridades de entrenamiento
 
 | Prioridad | Actividad |
@@ -129,7 +141,7 @@ Las prioridades se ajustan durante el diagnóstico. El orden de los módulos no 
 | Media | API Management | M03.06, M04.10 |
 | Media | Azure y CI/CD | M10.05–M10.07 |
 
-**Corte sesión 003:** API Management y Azure/CI/CD cerrados para preparación inmediata; prioridad de refuerzo antes de entrevista baja. Logic Apps, Service Bus y Functions solo introductorios; validación y laboratorios se difieren a etapa 2. Priorizar investigación, simulación y repaso final.
+**Cierre sesión 003:** API Management, Azure/CI/CD, investigación de Megacentro y simulación escrita cerrados para preparación inmediata. Logic Apps, Service Bus y Functions solo introductorios; validación y laboratorios diferidos a etapa 2. Priorizar repaso final, preparación de preguntas, síntesis, naturalidad y reconocimiento de límites de experiencia.
 
 Preparación transversal: aprovechar experiencias pertinentes sin reconstruir proyectos completos; reforzar solo las brechas relevantes para el cargo. Cloud Connector: repaso conceptual realizado, validación práctica pendiente hasta recuperar el acceso al trial BTP (no antes de fines de enero de 2027).
 
@@ -139,7 +151,7 @@ Seleccionar preguntas de los módulos pertinentes a partir de JOB_DESCRIPTION.md
 
 - Nissan: BTP, CAP, HANA, CPI, iFlows y EIP; aclarar participación exacta en cada actividad antes de atribuir experiencia productiva o autoría.
 - Ultramar: liderazgo, modernización y orquestación de servicios.
-- Tecsal: liderazgo, integración empresarial (REST, HL7), ETL y operación.
+- Tecsal: liderazgo, integración empresarial (REST, HL7), ETL, operación y CI/CD Bash. Q068 es hipotético; no atribuir incidente específico.
 - Río Blanco: integración bancaria, procesamiento de datos y alcance de la participación en reportería.
 - Ministerio de Energía: ETL, BI, modelamiento dimensional y OLAP.
 - Banco de Chile: migración de SQL Server y estabilización.
@@ -187,13 +199,13 @@ Estado: 🟨 En curso
 
 **Sesión 002:** cerrada con aprobación del participante. Bloque 1 (Q021–026, complemento XI de Q023), bloque 2 (Q027–031) y bloque 3 (Q032–041): S/4HANA e integración, SAP Datasphere y Power BI/arquitectura de datos. Resultados conceptuales, sin validación práctica. Q031 distingue la decisión estratégica de adoptar una tecnología del diseño técnico y análisis comparativo. Q039 distingue prohibición de replicar datos de prohibición de almacenar o procesar cualquier dato en la nube.
 
-**Sesión 003 (corte parcial):** Q042–058; API Management y Azure/CI/CD cerrados con aprobación. Se evaluaron políticas, separación de responsabilidades, seguridad de APIs, CI/CD, experiencia Tecsal, gestión de configuración/secretos, identidad administrada, Azure DevOps, migración de pipelines, rollback y Expand and Contract. Se preservaron rectificaciones Q054 y Q056 y ajuste de alcance Q047. No se ejecutaron laboratorios; no marcar competencia integral completada.
+**Sesión 003:** cerrada con aprobación (Q042–070, complemento Q068.1). Q042–058: API Management y Azure/CI/CD cerrados con aprobación. Se evaluaron políticas, separación de responsabilidades, seguridad de APIs, CI/CD, experiencia Tecsal, gestión de configuración/secretos, identidad administrada, Azure DevOps, migración de pipelines, rollback y Expand and Contract. Se preservaron rectificaciones Q054 y Q056 y ajuste de alcance Q047. No se ejecutaron laboratorios; no marcar competencia integral completada. Q059–062: modelo de negocio, levantamiento, escenario CRM/ERP y priorización. Q063–070: presentación, SAP, liderazgo, negociación, adaptabilidad, incidentes, fortalezas y motivación; simulación escrita. Q068 no es experiencia real; práctica oral no realizada.
 
-M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: investigación de Megacentro (Q059), M13.01.
+M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: repaso final y preparación de preguntas al entrevistador (M13.09–10).
 
-- [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: casos Nissan (Q001–004, Q008–009) y Tecsal CI/CD (Q049–050, Q057); uso declarado de Azure DevOps en Santander (Q055).
-- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–058; S/4HANA e integración, Datasphere, Power BI, API Management y CI/CD revisados conceptualmente; servicios de integración Azure introductorios; otras brechas pendientes.
-- [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual realizada; práctica verbal y simulación pendientes.
+- [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: casos Nissan (Q001–004, Q008–009) y Tecsal CI/CD (Q049–050, Q057); uso declarado de Azure DevOps en Santander (Q055); presentación y experiencias relevantes Nissan, Ultramar y Tecsal (Q063–064); relato real de incidente específico en Q068 pendiente.
+- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–058 y escenarios Q059–070; S/4HANA e integración, Datasphere, Power BI, API Management y CI/CD revisados conceptualmente; servicios de integración Azure introductorios; otras brechas pendientes.
+- [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual y simulación escrita realizadas (Q063–070); práctica verbal, observación oral y lenguaje corporal pendientes.
 - [ ] M00.04 - Identificación de fortalezas y brechas. — 🟨 Fortalezas y brechas iniciales registradas; diagnóstico no finalizado.
 - [x] M00.05 - Priorización del aprendizaje. — ✅ Priorización inmediata aprobada y registrada en §4.2; se revisará al completar el diagnóstico.
 
@@ -374,16 +386,16 @@ Estado: 🟨 En curso
 
 Estado: 🟨 En curso
 
-- [ ] M13.01 - Investigación de la empresa. — ⬜ Pendiente de trabajar y validar; introducción presentada, Q059 aún sin respuesta.
-- [ ] M13.02 - Análisis del descriptor del cargo.
-- [ ] M13.03 - Identificación de experiencias relevantes. — 🟨 Experiencia Nissan y referencias del CV consideradas; selección parcial.
-- [ ] M13.04 - Preparación de presentación profesional.
-- [ ] M13.05 - Simulación de entrevista de selección.
-- [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas de entrevista realizadas en diagnóstico; simulación final pendiente.
-- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031, Q033–041, Q043–046, Q049–058).
-- [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación preliminar técnica y textual registrada; evaluación final pendiente.
-- [ ] M13.09 - Preparación de preguntas al entrevistador.
-- [ ] M13.10 - Revisión final.
+- [x] M13.01 - Investigación de la empresa. — ✅ Completado para la preparación inmediata: fuentes corporativas, modelo de negocio, escenarios hipotéticos y levantamiento/priorización Q059–062; cierre aprobado.
+- [ ] M13.02 - Análisis del descriptor del cargo. — 🟦 Descriptor y requisitos utilizados para diagnóstico, alcance Q047 y simulación; no se asumen sistemas internos no confirmados.
+- [ ] M13.03 - Identificación de experiencias relevantes. — 🟨 Nissan, Ultramar y Tecsal seleccionados en Q063–064; caso real STAR de incidente aún por recuperar (Q068).
+- [ ] M13.04 - Preparación de presentación profesional. — 🟦 Presentación escrita ajustada y aprobada como guía (Q063); ensayo oral pendiente.
+- [ ] M13.05 - Simulación de entrevista de selección. — 🟦 Simulación escrita cerrada con aprobación (Q063–070); sin evaluación oral.
+- [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas técnicas y escenarios de diagnóstico complementados por simulación escrita Q063–070; cierre del bloque aprobado; validación práctica y verbal pendientes.
+- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031, Q033–041, Q043–046, Q049–058, Q059–062, Q065–068.1).
+- [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación cualitativa de simulación escrita registrada hasta Q070; no se evaluaron voz, comunicación no verbal ni resultado de entrevista real.
+- [ ] M13.09 - Preparación de preguntas al entrevistador. — ⬜ Próxima actividad, junto con M13.10.
+- [ ] M13.10 - Revisión final. — ⬜ Pendiente; presupuesto conjunto M13.09–10 de 45 min según §4.1.
 
 ## 6. Criterios de finalización
 
