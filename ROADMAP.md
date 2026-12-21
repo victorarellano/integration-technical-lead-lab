@@ -27,7 +27,7 @@ Los cambios de estado requieren evidencia y aprobación del participante. El det
 - Entrevista: 21 de diciembre de 2026, 16:30 horas.
 - Objetivo: repasar y defender competencias declaradas en el CV, recuperar experiencias reales, reforzar brechas de mayor impacto y practicar comunicación técnica.
 - Alcance: preparación focalizada para Líder Técnico de Integraciones; no certificación ni formación desde cero como arquitecto.
-- Estado de aprendizaje: 🟨 Diagnóstico en curso (sesiones 001–003 cerradas con aprobación; preguntas 001–070 trabajadas, más complementos Q007, Q023 y Q068.1; repaso final pendiente).
+- Estado de preparación: ✅ Preparación previa a la entrevista finalizada con aprobación del participante (sesiones 001–004; preguntas Q001–084 y complementos). Entrevista del 21 de diciembre a las 16:30: pendiente de realización y retrospectiva. El diagnóstico integral M00 sigue 🟨 En curso; no se acredita dominio práctico ni desempeño oral.
 
 ### Etapa 2 - Consolidación de competencias y deudas técnicas
 
@@ -119,6 +119,19 @@ Se cerraron los cuatro bloques aprobados de la sesión 003: API Management (Q042
 
 Cálculo: 165 min pendientes del corte anterior menos 30 min presupuestados para investigación y 90 min para simulación = 45 min. No constituye medición de estudio efectivo; la duración real de esos bloques no se registró. La simulación fue escrita, con orientación solicitada y evaluación cualitativa; no valida expresión oral, lenguaje corporal ni desempeño ante entrevistador real. El repaso final puede incluir un breve ensayo oral y recuperar un incidente real para Q068 si aporta valor, sin prolongar innecesariamente la preparación. Mantener bloques guiados de hasta 30 min y descansos.
 
+#### Corte de avance — cierre de sesión 004 (21 de diciembre)
+
+Se cerró con aprobación del participante el repaso final Q071–084, la preparación de preguntas al entrevistador y la guía de apoyo. Se repasaron las responsabilidades de Integration Suite/Datasphere/Power BI, interfaces SAP, idempotencia, API Management, federación/replicación, RLS, liderazgo, incidentes y presentación profesional. Se preservan las rectificaciones Q073 y Q079 y la experiencia declarada con RabbitMQ (Q078); Azure Service Bus se explicó sin validación autónoma ni práctica. Q083–084 se prepararon con asistencia por disponibilidad de tiempo.
+
+| Actividad | Estado al cierre | Presupuesto inicial de este corte |
+|---|---|---:|
+| M13.09–10 - Preguntas al entrevistador y repaso final | ✅ Completado para preparación inmediata | 45 min |
+| Tiempo de preparación planificada restante | 0 min; no implica duración efectiva medida | |
+| Entrevista Megacentro, lunes 21 | ⬜ Pendiente; 16:30 | |
+| Sesión 005 - Retrospectiva y planificación de consolidación | ⬜ Pendiente; posterior a la entrevista | |
+
+El presupuesto restante se reduce de 45 a 0 min al cerrar la actividad prevista; no se registró el tiempo efectivo. No se realizó ensayo oral evaluado, laboratorio ni reconstrucción de incidente real STAR. Esos pendientes quedan para la etapa 2, según utilidad, disponibilidad y aprendizajes de la entrevista. La preparación inmediata se considera finalizada, no el diagnóstico integral ni el proceso de selección.
+
 ### 4.2. Prioridades de entrenamiento
 
 | Prioridad | Actividad |
@@ -142,6 +155,8 @@ Las prioridades se ajustan durante el diagnóstico. El orden de los módulos no 
 | Media | Azure y CI/CD | M10.05–M10.07 |
 
 **Cierre sesión 003:** API Management, Azure/CI/CD, investigación de Megacentro y simulación escrita cerrados para preparación inmediata. Logic Apps, Service Bus y Functions solo introductorios; validación y laboratorios diferidos a etapa 2. Priorizar repaso final, preparación de preguntas, síntesis, naturalidad y reconocimiento de límites de experiencia.
+
+**Cierre sesión 004:** finalizada la preparación inmediata; no abrir nuevas materias antes de la entrevista. La siguiente actividad es la retrospectiva (sesión 005), con registro de preguntas reales, dificultades, percepción del participante y prioridades de consolidación que se acordarán después.
 
 Preparación transversal: aprovechar experiencias pertinentes sin reconstruir proyectos completos; reforzar solo las brechas relevantes para el cargo. Cloud Connector: repaso conceptual realizado, validación práctica pendiente hasta recuperar el acceso al trial BTP (no antes de fines de enero de 2027).
 
@@ -201,11 +216,13 @@ Estado: 🟨 En curso
 
 **Sesión 003:** cerrada con aprobación (Q042–070, complemento Q068.1). Q042–058: API Management y Azure/CI/CD cerrados con aprobación. Se evaluaron políticas, separación de responsabilidades, seguridad de APIs, CI/CD, experiencia Tecsal, gestión de configuración/secretos, identidad administrada, Azure DevOps, migración de pipelines, rollback y Expand and Contract. Se preservaron rectificaciones Q054 y Q056 y ajuste de alcance Q047. No se ejecutaron laboratorios; no marcar competencia integral completada. Q059–062: modelo de negocio, levantamiento, escenario CRM/ERP y priorización. Q063–070: presentación, SAP, liderazgo, negociación, adaptabilidad, incidentes, fortalezas y motivación; simulación escrita. Q068 no es experiencia real; práctica oral no realizada.
 
-M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: repaso final y preparación de preguntas al entrevistador (M13.09–10).
+**Sesión 004:** cerrada con aprobación (Q071–084). Repaso conceptual y simulación escrita: Q071–078 integración SAP, datos, API Management y mensajería; Q079–081 liderazgo, gobierno, deuda técnica e incidentes; Q082–084 presentación, brechas y fortalezas. Preguntas al entrevistador y guía de apoyo preparadas. Sin laboratorios ni ensayo oral evaluado.
 
-- [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: casos Nissan (Q001–004, Q008–009) y Tecsal CI/CD (Q049–050, Q057); uso declarado de Azure DevOps en Santander (Q055); presentación y experiencias relevantes Nissan, Ultramar y Tecsal (Q063–064); relato real de incidente específico en Q068 pendiente.
-- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–058 y escenarios Q059–070; S/4HANA e integración, Datasphere, Power BI, API Management y CI/CD revisados conceptualmente; servicios de integración Azure introductorios; otras brechas pendientes.
-- [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual y simulación escrita realizadas (Q063–070); práctica verbal, observación oral y lenguaje corporal pendientes.
+M00.01–M00.04: avance parcial. M00.05: priorización inmediata completada y aprobada; se revisará al completar el diagnóstico. Próximo punto: sesión 005, retrospectiva posterior a la entrevista y planificación de etapa 2.
+
+- [ ] M00.01 - Evaluación de experiencia profesional. — 🟨 Avance parcial: casos Nissan (Q001–004, Q008–009) y Tecsal CI/CD (Q049–050, Q057); uso declarado de Azure DevOps en Santander (Q055); presentación y experiencias relevantes Nissan, Ultramar y Tecsal (Q063–064); relato real de incidente específico en Q068 pendiente. Q078: experiencia en RabbitMQ declarada, sin reconstrucción de caso; Q082 amplía relato profesional.
+- [ ] M00.02 - Evaluación de conocimientos técnicos. — 🟨 Avance parcial: preguntas técnicas 005–058 y escenarios Q059–070; S/4HANA e integración, Datasphere, Power BI, API Management y CI/CD revisados conceptualmente; servicios de integración Azure introductorios; otras brechas pendientes. Repaso Q071–078 realizado; práctica y evaluación integral pendientes.
+- [ ] M00.03 - Evaluación de comunicación técnica. — 🟨 Evaluación textual y simulación escrita realizadas (Q063–070, Q079–084); práctica verbal, observación oral y lenguaje corporal pendientes.
 - [ ] M00.04 - Identificación de fortalezas y brechas. — 🟨 Fortalezas y brechas iniciales registradas; diagnóstico no finalizado.
 - [x] M00.05 - Priorización del aprendizaje. — ✅ Priorización inmediata aprobada y registrada en §4.2; se revisará al completar el diagnóstico.
 
@@ -219,7 +236,7 @@ Estado: 🟨 En curso
 - [ ] M01.04 - Integración síncrona y asíncrona. — 🟦 Diferencias y ejemplos demostrados (Q011).
 - [ ] M01.05 - Enterprise Integration Patterns (EIP). — 🟨 Request-Reply y tratamiento de errores revisados; otros EIP pendientes (Q007, Q012–013).
 - [ ] M01.06 - Orquestación y coreografía. — 🟦 Refuerzo conceptual y validación de comprensión asistida (Q013).
-- [ ] M01.07 - Idempotencia, reintentos y duplicidad. — 🟦 Alternativas de idempotencia y riesgos de reintento revisados (Q011–012).
+- [ ] M01.07 - Idempotencia, reintentos y duplicidad. — 🟦 Alternativas de idempotencia y riesgos de reintento revisados (Q011–012). Q073: identificador estable, persistencia y validación en receptor; evaluación rectificada tras aclaración.
 - [ ] M01.08 - Consistencia de datos entre sistemas. — 🟨 Consistencia y límites transaccionales revisados parcialmente (Q007, Q012, Q014); mecanismo original no confirmado.
 - [ ] M01.09 - Evaluación de escenarios de integración. — 🟦 Escenarios de selección, idempotencia y calidad de datos (Q010–012, Q016).
 
@@ -263,8 +280,8 @@ Estado: 🟨 En curso
 - [ ] M04.06 - Integration Flows (iFlows). — 🟨 iFlows programados y Request-Reply descritos (Q002, Q007, Q012).
 - [ ] M04.07 - Adaptadores y protocolos. — 🟨 FTP/SFTP y XI Adapter revisados (Q002, Q006, complemento Q023); práctica y cobertura restante pendientes.
 - [ ] M04.08 - SAP Cloud Connector. — 🔁 Fundamentos y procedimiento reforzados (Q004–006); comprensión declarada, práctica bloqueada hasta recuperar trial BTP.
-- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟦 REST, OData, SOAP, IDoc, RFC, BAPI y XI/ABAP Proxy revisados (complemento Q023); selección de mecanismos y escenario de migración ECC a S/4HANA (Q023–026); práctica y compatibilidad por edición pendientes de validar.
-- [ ] M04.10 - SAP API Management. — 🟦 Propósito, relación con CPI y escenarios conceptuales revisados (Q042–046); sin configuración ni experiencia productiva acreditadas.
+- [ ] M04.09 - APIs, OData, IDoc y RFC. — 🟦 REST, OData, SOAP, IDoc, RFC, BAPI y XI/ABAP Proxy revisados (complemento Q023); selección de mecanismos y escenario de migración ECC a S/4HANA (Q023–026); práctica y compatibilidad por edición pendientes de validar. Q072: patrones adecuados; interfaces ERP omitidas inicialmente y repasadas con asistencia.
+- [ ] M04.10 - SAP API Management. — 🟦 Propósito, relación con CPI y escenarios conceptuales revisados (Q042–046); sin configuración ni experiencia productiva acreditadas. Q074: gobierno, seguridad, monitorización y políticas de consumo identificados autónomamente.
 - [ ] M04.11 - Clean Core y extensibilidad.
 - [ ] M04.12 - SAP CAP y aplicaciones externas. — 🟦 CAP como capa de servicios y coordinación revisado (Q008–009).
 - [ ] M04.13 - Monitoreo y gestión de errores. — 🟦 Exception Subprocess y notificación al operador (Q007); recuperación exacta no confirmada.
@@ -281,7 +298,7 @@ Estado: 🟨 En curso
 - [ ] M05.05 - Procesamiento batch y streaming. — 🟨 Batch discutido en Nissan; streaming pendiente (Q002–003).
 - [ ] M05.06 - Change Data Capture (CDC).
 - [ ] M05.07 - Data Warehouse y Data Lake.
-- [ ] M05.08 - SAP Datasphere. — 🟦 Federación, replicación, componentes, semántica y alternativas de arquitectura revisadas (Q027–031); validación independiente de componentes y práctica pendientes.
+- [ ] M05.08 - SAP Datasphere. — 🟦 Federación, replicación, componentes, semántica y alternativas de arquitectura revisadas (Q027–031); validación independiente de componentes y práctica pendientes. Q071 y Q075: separación transaccional/analítica y replicación diaria incremental justificada tras segundo intento; mecanismos nativos revisados.
 - [ ] M05.09 - Trazabilidad y reconciliación de datos. — 🟨 Registro de cargas y reconciliación ante fallos discutidos (Q007–008, Q012).
 
 ### M06 - SQL Server y T-SQL
@@ -303,12 +320,12 @@ Estado: 🟨 En curso
 Estado: 🟦 Revisado conceptualmente para entrevista; práctica y validación integral pendientes.
 
 - [ ] M07.01 - Arquitectura y componentes de Power BI. — 🟦 Desktop, Service, Report Server y responsabilidades (Q032–033, Q039).
-- [ ] M07.02 - Orígenes y conectividad de datos. — 🟦 Import, DirectQuery, Live Connection, SSAS, Gateway y Datasphere (Q033–034, Q037–038, Q041).
+- [ ] M07.02 - Orígenes y conectividad de datos. — 🟦 Import, DirectQuery, Live Connection, SSAS, Gateway y Datasphere (Q033–034, Q037–038, Q041). Q076: Import seleccionado y justificado para actualización diaria.
 - [ ] M07.03 - Power Query. — 🟦 Responsabilidad de preparación de datos frente a SSIS y DAX (Q033, Q035).
 - [ ] M07.04 - Modelamiento dimensional. — 🟦 Esquema estrella, hechos, dimensiones y granularidad; conocimiento demostrado en escenario (Q036).
 - [ ] M07.05 - Fundamentos de DAX. — 🟦 Medidas dinámicas, contexto de filtros y distinción de columnas calculadas (Q035).
 - [ ] M07.06 - Reportes y dashboards. — 🟦 Consumo, distribución PBIX y alternativas de publicación; sin desarrollo práctico (Q038–039).
-- [ ] M07.07 - Actualización y seguridad de datos. — 🟦 Frescura, interrupción del Gateway, RLS dinámico y dependencias de actualización (Q036–041).
+- [ ] M07.07 - Actualización y seguridad de datos. — 🟦 Frescura, interrupción del Gateway, RLS dinámico y dependencias de actualización (Q036–041). Q077: reconoció RLS; se explicó implementación dinámica con tabla de autorizaciones y DAX, sin validación autónoma.
 
 ### M08 - Seguridad de integraciones
 
@@ -348,7 +365,7 @@ Estado: 🟨 En curso
 - [ ] M10.04 - Revisión de código.
 - [ ] M10.05 - Fundamentos de CI/CD. — 🟦 CI, Delivery, Deployment, artefactos y experiencia operativa de Tecsal revisados (Q048–051); validación integral pendiente.
 - [ ] M10.06 - Automatización de despliegues. — 🟦 Azure DevOps/Pipelines, migración y recuperación revisados en escenarios (Q055–058); práctica pendiente.
-- [ ] M10.07 - Servicios de integración en Azure. — 🟦 Revisión introductoria de Logic Apps, Service Bus y Functions (Q047); sin pregunta de validación respondida ni práctica; alcance reducido con aprobación.
+- [ ] M10.07 - Servicios de integración en Azure. — 🟦 Revisión introductoria de Logic Apps, Service Bus y Functions (Q047); sin pregunta de validación respondida ni práctica; alcance reducido con aprobación. Q078: Service Bus explicado con asistencia; experiencia declarada en RabbitMQ, no en mensajería Azure; práctica diferida.
 - [ ] M10.08 - Linux y Windows Server.
 - [ ] M10.09 - Gestión de ambientes y configuraciones. — 🟨 Refuerzo conceptual relacionado con Q052–054 (configuración externa, Key Vault, Managed Identity, RBAC); cobertura integral y práctica pendientes.
 
@@ -362,9 +379,9 @@ Estado: 🟨 En curso
 - [ ] M11.04 - Estimación y gestión de riesgos técnicos. — 🟨 Riesgos y mitigación de urgencias discutidos; estimación pendiente (Q019–020).
 - [ ] M11.05 - Coordinación de equipos de desarrollo. — 🟨 Comunicación de decisiones al equipo (Q009).
 - [ ] M11.06 - Coordinación y evaluación de proveedores. — 🟨 Coordinación de configuración Cloud Connector por tercero (Q004).
-- [ ] M11.07 - Estándares y gobierno técnico.
-- [ ] M11.08 - Gestión de deuda técnica. — 🟦 Gestión de deuda técnica en escenario (Q020).
-- [ ] M11.09 - Resolución de incidentes. — 🟦 Gestión de incidentes discutida (Q019).
+- [ ] M11.07 - Estándares y gobierno técnico. — 🟦 Q079: responsabilidad del líder técnico de respetar estándares y colaborar en alternativas; evaluación rectificada.
+- [ ] M11.08 - Gestión de deuda técnica. — 🟦 Gestión de deuda técnica en escenario (Q020). Q080: negociación, compromiso de regularización y distinción de riesgos no aceptables.
+- [ ] M11.09 - Resolución de incidentes. — 🟦 Gestión de incidentes discutida (Q019). Q081: comunicación, diagnóstico, recuperación y RCA; reconciliación y escalamiento temprano reforzados.
 - [ ] M11.10 - Comunicación con áreas de negocio. — 🟦 Comunicación y alineamiento con stakeholders (Q009, Q019–020).
 - [ ] M11.11 - Toma de decisiones técnicas. — 🟦 Justificación de decisiones técnicas (Q003, Q008–010, Q014).
 
@@ -372,7 +389,7 @@ Estado: 🟨 En curso
 
 Estado: 🟨 En curso
 
-- [ ] M12.01 - Presentación profesional.
+- [ ] M12.01 - Presentación profesional. — 🟦 Presentación escrita revisada Q063 y Q082; ensayo oral pendiente.
 - [ ] M12.02 - Estructuración de respuestas. — 🟨 Estructura de respuestas técnicas evaluada en texto (Q001–020).
 - [ ] M12.03 - Capacidad de síntesis. — 🟨 Mejora de síntesis durante preguntas transversales (Q010–020).
 - [ ] M12.04 - Explicación de conceptos técnicos. — 🟦 Explicación de fundamentos técnicos en texto (Q010–020).
@@ -384,18 +401,18 @@ Estado: 🟨 En curso
 
 ### M13 - Preparación entrevista Megacentro
 
-Estado: 🟨 En curso
+Estado: ✅ Preparación inmediata finalizada; subtemas con validaciones pendientes conservan su estado; entrevista y retrospectiva pendientes.
 
 - [x] M13.01 - Investigación de la empresa. — ✅ Completado para la preparación inmediata: fuentes corporativas, modelo de negocio, escenarios hipotéticos y levantamiento/priorización Q059–062; cierre aprobado.
 - [ ] M13.02 - Análisis del descriptor del cargo. — 🟦 Descriptor y requisitos utilizados para diagnóstico, alcance Q047 y simulación; no se asumen sistemas internos no confirmados.
 - [ ] M13.03 - Identificación de experiencias relevantes. — 🟨 Nissan, Ultramar y Tecsal seleccionados en Q063–064; caso real STAR de incidente aún por recuperar (Q068).
-- [ ] M13.04 - Preparación de presentación profesional. — 🟦 Presentación escrita ajustada y aprobada como guía (Q063); ensayo oral pendiente.
-- [ ] M13.05 - Simulación de entrevista de selección. — 🟦 Simulación escrita cerrada con aprobación (Q063–070); sin evaluación oral.
-- [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas técnicas y escenarios de diagnóstico complementados por simulación escrita Q063–070; cierre del bloque aprobado; validación práctica y verbal pendientes.
-- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031, Q033–041, Q043–046, Q049–058, Q059–062, Q065–068.1).
-- [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación cualitativa de simulación escrita registrada hasta Q070; no se evaluaron voz, comunicación no verbal ni resultado de entrevista real.
-- [ ] M13.09 - Preparación de preguntas al entrevistador. — ⬜ Próxima actividad, junto con M13.10.
-- [ ] M13.10 - Revisión final. — ⬜ Pendiente; presupuesto conjunto M13.09–10 de 45 min según §4.1.
+- [ ] M13.04 - Preparación de presentación profesional. — 🟦 Presentación escrita ajustada y aprobada como guía (Q063); ensayo oral pendiente. Q082: versión de repaso ajustada para síntesis; validar denominación del título y alcance de Clean Architecture en Ultramar antes de afirmarlos.
+- [ ] M13.05 - Simulación de entrevista de selección. — 🟦 Simulación escrita cerrada con aprobación (Q063–070); sin evaluación oral. Q082–084: repaso de presentación, experiencia, fortalezas y brechas; Q083–084 asistidas.
+- [ ] M13.06 - Simulación de entrevista técnica. — 🟨 Preguntas técnicas y escenarios de diagnóstico complementados por simulación escrita Q063–070; cierre del bloque aprobado; validación práctica y verbal pendientes. Repaso final Q071–081 realizado; práctica y expresión verbal no validadas.
+- [ ] M13.07 - Resolución de escenarios empresariales. — 🟦 Escenarios empresariales discutidos (Q010–012, Q016–017, Q019–020, Q022–026, Q028–031, Q033–041, Q043–046, Q049–058, Q059–062, Q065–068.1, Q071–081).
+- [ ] M13.08 - Evaluación técnica y comunicacional. — 🟨 Evaluación cualitativa de simulación escrita registrada hasta Q084; no se evaluaron voz, comunicación no verbal ni resultado de entrevista real.
+- [x] M13.09 - Preparación de preguntas al entrevistador. — ✅ Completado: cuatro preguntas preparadas, última formulación acordada por el participante; guía de apoyo incorporada.
+- [x] M13.10 - Revisión final. — ✅ Completado para la preparación inmediata: Q071–084, presentación, guía y cierre aprobado. No supone validación práctica ni oral.
 
 ## 6. Criterios de finalización
 

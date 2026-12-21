@@ -1492,3 +1492,254 @@ La mayoría de las respuestas de simulación se formularon después de guía o r
 - Conservar ajuste de alcance Q047 y rectificaciones Q054 y Q056, así como el cierre de la investigación y el discurso profesional ajustado pedido expresamente por el participante.
 - Mantener distinción entre escenarios hipotéticos y experiencias declaradas. En Q068 sigue pendiente recuperar un incidente real para STAR, si se necesita en entrevista.
 - **Siguiente sesión:** repaso final, preparación de preguntas al entrevistador y, si hay disponibilidad, ensayo oral breve (M13.09–10, antes de la entrevista del lunes 21 a las 16:30). El presupuesto restante se mantiene en ROADMAP.md; no fue cronometrado el tiempo efectivo de todos los bloques de esta sesión.
+
+## Sesión 004 - Repaso final y preparación de entrevista
+
+- **Fecha:** 21 de diciembre de 2026.
+- **Etapa:** 1 - Preparación entrevista Megacentro.
+- **Cargo:** Líder Técnico de Integraciones y Arquitectura de Soluciones.
+- **Alcance:** Q071–084 (14 preguntas numeradas), preparación de preguntas al entrevistador y guía de apoyo.
+- **Referencia:** M13.09–10; repaso de M01, M03–05, M07, M09–13. El presupuesto acordado de 45 min está en ROADMAP.md; no se registró tiempo efectivo.
+- **Criterio:** responder con precisión, claridad, síntesis y honestidad, justificando decisiones; no acreditar dominio práctico ni expresión oral a partir de una sesión escrita.
+
+### 19. Bloque 1 - Repaso técnico
+
+#### 071 - Responsabilidades de Integration Suite, Datasphere y Power BI
+
+**Pregunta:** una empresa integra aplicaciones comerciales con SAP S/4HANA y requiere reportes consolidados con datos del ERP y SQL Server. ¿Qué responsabilidad asignarías a cada plataforma?
+
+**Respuesta del participante:** Integration Suite integra procesos comerciales con el ERP; Datasphere unifica datos de ERP y SQL Server para reportes; Power BI construye dashboards.
+
+**Evaluación:** correcta. Diferenció integración operacional y analítica; comunicación concisa. Reforzar «transaccional» y «capa semántica».
+
+**Respuesta ajustada:**
+
+> Utilizaría SAP Integration Suite para integrar los procesos transaccionales entre las aplicaciones comerciales y SAP S/4HANA. Para fines analíticos, emplearía SAP Datasphere para unificar datos del ERP y SQL Server y construir una capa semántica orientada al negocio. Usaría Power BI para reportes y dashboards que apoyen la toma de decisiones.
+
+#### 072 - Interfaces SAP y patrones empresariales
+
+**Pregunta:** consultar stock en tiempo real y enviar órdenes de venta asíncronas a S/4HANA. ¿Qué mecanismos considerarías y por qué?
+
+**Respuesta del participante:** Request-Reply para obtener disponibilidad inmediata; cola JMS e idempotencia para envío de órdenes.
+
+**Evaluación:** parcialmente correcta: patrones adecuados, pero no indicó interfaz SAP solicitada. Se distinguió patrón, mecanismo de comunicación y garantía de procesamiento.
+
+**Respuesta ajustada:**
+
+> Para consultar stock utilizaría Request-Reply, consumiendo una API OData o una BAPI mediante RFC si está disponible. Para órdenes de venta consideraría una cola JMS en Cloud Integration y una interfaz apropiada para el ERP, por ejemplo IDoc si está soportado. Complementaría con idempotencia, reintentos y tratamiento de errores.
+
+Seleccionar la interfaz según edición de S/4HANA, contrato, requisitos funcionales y disponibilidad; no asumir que cualquier BAPI o IDoc es apropiado o está disponible.
+
+#### 073 - Idempotencia ante resultado incierto (timeout)
+
+**Pregunta:** SAP crea una orden, pero Cloud Integration recibe timeout. ¿Cómo evitar que un reintento duplique la orden?
+
+**Respuesta inicial:** exigir identificador único de transacción, por ejemplo GUID; si la orden se creó correctamente, los reintentos no deberían causar duplicados.
+
+**Evaluación inicial:** se reconoció el enfoque y se solicitó detallar la persistencia y validación. El participante objetó que no había asumido una garantía automática del ERP, sino omitido detalles no pedidos. Aclaró que el receptor debe almacenar el identificador y que la integración podría persistir su estado mediante Data Store.
+
+**Rectificación:** evaluación técnica final correcta; no confundir omisión de detalle con una suposición incorrecta. El participante distinguió la responsabilidad del receptor y la de CPI. No se acredita implementación de este escenario.
+
+**Respuesta ajustada:**
+
+> Cada orden debe incorporar un identificador único y estable durante todos los reintentos. El receptor debe persistirlo y comprobarlo de forma que el registro del identificador y la creación de la orden sean coherentes, incluso ante solicitudes concurrentes. Si ya existe, debe evitar crear nuevamente la orden y, cuando la interfaz lo permita, recuperar el resultado original. En CPI podría mantener el estado de procesamiento con Data Store.
+
+**Refuerzo:** Data Store en CPI por sí solo no elimina la ventana de incertidumbre si el ERP confirmó internamente la transacción y se perdió la respuesta. Confirmar mecanismos de idempotencia admitidos por el receptor y, si procede, reconciliar por referencia antes de reprocesar. No se presupone que S/4HANA garantice automáticamente esta semántica.
+
+#### 074 - API Management frente a Cloud Integration
+
+**Pregunta:** si existe Cloud Integration y se deben exponer APIs a proveedores/terceros, ¿qué valor aporta API Management?
+
+**Respuesta del participante:** centralizar la administración del ciclo de vida de APIs, publicación, autenticación, autorización, monitorización y políticas de consumo (cuotas y límites).
+
+**Evaluación:** correcta y concisa. Terminología: rate limiting, no «rating»; se repasaron Quota y Spike Arrest.
+
+**Respuesta ajustada:**
+
+> API Management centraliza el gobierno, publicación, seguridad, monitorización y control de consumo de APIs mediante políticas. Cloud Integration se ocupa de la transformación, enrutamiento y orquestación de los procesos de integración. Son capacidades complementarias.
+
+#### 075 - Federación, replicación y cargas incrementales
+
+**Pregunta:** ¿cuándo utilizar federación o replicación en Datasphere para consolidar S/4HANA y SQL Server?
+
+**Respuesta inicial:** dependería de la capacidad de procesamiento de la plataforma de reportería; si fuese suficiente, replicaría y transformaría a ese nivel.
+
+**Evaluación inicial:** parcialmente correcta; distinguir capacidad de Datasphere de capacidad de Power BI y considerar frescura, volumen, frecuencia, carga y disponibilidad del origen, almacenamiento y procesamiento. Ambas modalidades permiten transformación; la federación consulta datos en origen, la replicación conserva copias con una actualización definida.
+
+**Segundo intento:** ERP crítico, 200 usuarios de reportes y actualización diaria aceptable. El participante eligió replicación para evitar impacto de consultas de reportería en producción; propuso transferencia Bash en horario de baja demanda, incremental por período o tiempo.
+
+**Evaluación final:** correcta decisión arquitectónica en el segundo escenario. Priorizar mecanismos nativos (Replication Flows) cuando sean apropiados y compatibles. Evaluar delta/CDC para cambios y eliminaciones; el criterio temporal debe ser confiable y contemplar actualizaciones de históricos.
+
+**Respuesta ajustada:**
+
+> Replicaría porque el negocio acepta actualización diaria y quiero minimizar el impacto de las consultas analíticas sobre el ERP. Programaría cargas en horarios de baja demanda, preferentemente con capacidades nativas de Datasphere y mecanismos incrementales cuando las fuentes los soporten. Así desacoplaría la explotación analítica de la operación transaccional.
+
+La replicación también consume recursos del origen; medir su impacto. La configuración concreta, compatibilidad y prueba práctica quedan para etapa 2.
+
+#### 076 - Power BI: Import o DirectQuery
+
+**Pregunta:** para los datos consolidados en Datasphere y actualizados diariamente, ¿qué modo seleccionarías?
+
+**Respuesta del participante:** tras mencionar DirectQuery al inicio, eligió explícitamente Import porque no requiere sincronización permanente y se necesita una fotografía con actualizaciones diarias.
+
+**Evaluación:** correcta elección final y fundamento. Import puede reducir consultas al origen y favorecer el rendimiento; comprobar volumen y capacidad. Coordinar la actualización del modelo con la finalización de la carga.
+
+**Respuesta ajustada:**
+
+> Utilizaría Import dado que el negocio acepta información actualizada diariamente. Esto favorece el rendimiento de los reportes y reduce las consultas a Datasphere; actualizaría el modelo semántico después de finalizar la replicación.
+
+#### 077 - RLS dinámico en Power BI
+
+**Pregunta:** un único modelo debe restringir a cada gerente a su sucursal, y permitir al gerente general visualizar todas. ¿Cómo hacerlo? Complemento: 50 sucursales y movilidad de gerentes, sin crear un rol por sucursal.
+
+**Respuesta:** identificó correctamente la seguridad a nivel de fila y la posibilidad de configurar un criterio. Solicitó explicación del diseño dinámico, reconociendo que no tiene experiencia de implementación.
+
+**Evaluación:** conocimiento conceptual básico demostrado; implementación explicada por el asistente, sin nueva respuesta autónoma ni laboratorio.
+
+**Refuerzo explicado (ejemplo ilustrativo, no implementación realizada):**
+
+- Tabla de autorizaciones con Usuario (UPN) y SucursalId; un usuario puede tener varios registros autorizados. El gerente general puede tener registros para todas las sucursales autorizadas.
+- Relacionar Autorizaciones (N) → DimSucursal (1) → FactVentas (N). Configurar y comprobar la propagación del filtro de seguridad desde Autorizaciones hacia DimSucursal y hechos; la relación normal de 1 a N no garantiza por sí sola la propagación inversa.
+- Crear un rol con filtro DAX en Autorizaciones: `[Usuario] = USERPRINCIPALNAME()`.
+- Asignar consumidores al rol en Power BI Service, verificar sus permisos y probar cada identidad (incluido un usuario sin autorización). RLS no restringe a administradores, miembros y colaboradores del workspace de igual modo que a Viewer. Si la tabla se importa, los cambios de permisos exigen actualización del modelo.
+- Validar la configuración y la propagación en laboratorio antes de afirmar dominio práctico.
+
+**Respuesta sugerida:**
+
+> Utilizaría RLS dinámico mediante una tabla de autorizaciones que relacione cada usuario con las sucursales que puede visualizar. Así administraría los permisos centralizadamente sin crear un rol para cada sucursal. Conozco el mecanismo conceptualmente, pero todavía no lo he implementado.
+
+Referencia revisada en el repaso: [Microsoft Learn — Seguridad a nivel de fila](https://learn.microsoft.com/es-es/fabric/security/service-admin-row-level-security).
+
+#### 078 - Mensajería asíncrona en Azure (alcance reducido)
+
+**Pregunta:** ¿qué servicio de Azure utilizarías para desacoplar sistemas mediante mensajería asíncrona?
+
+**Respuesta del participante:** expresó que el tema no era parte del alcance prioritario de la entrevista, que no ha implementado mensajería asíncrona en Azure y que sí ha implementado envío de mensajes entre aplicaciones mediante RabbitMQ. Solicitó una respuesta para el caso de que se pregunte.
+
+**Evaluación:** reconocimiento claro del límite y experiencia transferible declarada, sin reconstruir un caso de RabbitMQ ni acreditar dominio de Azure Service Bus. El servicio fue proporcionado por el asistente, no identificado autónomamente. No profundizar antes de la entrevista.
+
+**Respuesta sugerida:**
+
+> Consideraría Azure Service Bus, que ofrece colas y publicación/suscripción mediante topics y subscriptions. No he implementado mensajería asíncrona en Azure, pero sí integraciones utilizando RabbitMQ. Conozco los fundamentos de desacoplamiento y procesamiento asíncrono; tendría que familiarizarme con la configuración y particularidades de Azure Service Bus.
+
+Referencia del repaso: [Microsoft Learn — Introducción a Azure Service Bus](https://learn.microsoft.com/es-es/azure/service-bus-messaging/service-bus-messaging-overview).
+
+### 20. Bloque 2 - Liderazgo y comunicación profesional
+
+#### 079 - Liderazgo y gobierno de arquitectura
+
+**Pregunta:** una solución propuesta por un desarrollador cumple requerimientos funcionales, pero presenta problemas de mantenibilidad y escalabilidad. ¿Cómo abordarías la discrepancia?
+
+**Respuesta inicial:** explicaría contras, correcciones necesarias y los estándares que el equipo de arquitectura exigiría para aceptar el diseño.
+
+**Evaluación inicial:** distinguir requisitos funcionales de no funcionales; escuchar y buscar una alternativa conjuntamente. El participante aclaró que sí participaría en la solución y que el líder técnico no inventa las normas: debe conocerlas, explicarlas y asegurar su cumplimiento como parte de una cadena de producción con responsabilidades delimitadas.
+
+**Rectificación:** criterio técnico y de liderazgo correcto; la evaluación inicial subvaloró la responsabilidad de gobierno arquitectónico. Escuchar y colaborar no excluye hacer cumplir estándares; si no resultan adecuados, gestionar excepción con los responsables, no ignorarlos.
+
+**Respuesta definitiva:**
+
+> Escucharía los fundamentos de la propuesta y explicaría los riesgos de mantenibilidad y escalabilidad, así como los lineamientos arquitectónicos que debemos cumplir. Como líder técnico, debo asegurar su cumplimiento. Trabajaría en conjunto con el desarrollador para encontrar una alternativa que satisfaga requisitos funcionales y no funcionales, respetando los estándares de la organización.
+
+#### 080 - Negociación de prioridades y deuda técnica
+
+**Pregunta:** negocio solicita adelantar una integración crítica, faltan pruebas y existen riesgos técnicos. ¿Cómo gestionarlo?
+
+**Respuesta:** negociaría el adelanto, explicaría riesgos técnicos y establecería un compromiso de regularización de deuda, bajo supuesto explícito de que los requerimientos funcionales están terminados.
+
+**Evaluación:** correcta con observaciones. Funcionalmente terminada no equivale a lista para producción. Identificar pruebas pendientes y distinguir mejoras diferibles de riesgos no aceptables de seguridad, integridad o continuidad. No comprometer controles obligatorios.
+
+**Respuesta ajustada:**
+
+> Evaluaría con el equipo factibilidad, riesgos y pruebas pendientes. Negociaría con el negocio una alternativa que responda a sus necesidades sin comprometer seguridad, datos ni continuidad operacional. Si es viable diferir mejoras, formalizaría la deuda con responsables y plazos.
+
+#### 081 - Gestión de incidentes productivos
+
+**Pregunta:** integración crítica falla después de un despliegue; negocio afectado, causa desconocida. ¿Cómo organizar respuesta y comunicación?
+
+**Respuesta:** informar a negocio; reunión técnica para buscar reparación que preserve continuidad; investigación de logs y trazas en paralelo; evaluar rollback si no hay solución, o gestionar CI/CD para una corrección; posteriormente análisis de causa raíz.
+
+**Evaluación:** correcta, secuencia ordenada y criterio de liderazgo. Reforzar comunicación continua, contención y evaluación temprana del rollback según criticidad, validación de corrección, reconciliación de operaciones afectadas y RCA.
+
+**Respuesta ajustada:**
+
+> Informaría a las áreas afectadas y coordinaría al equipo para dimensionar impacto. Priorizaría recuperar la continuidad mientras investigamos trazas y cambios recientes. Dependiendo de gravedad y diagnóstico, evaluaría pronto rollback o una corrección validada mediante CI/CD. Mantendría informado al negocio, comprobaría consistencia y regularizaría transacciones afectadas. Finalmente realizaría RCA y acordaría acciones preventivas.
+
+Escenario hipotético, no caso real STAR; no inventar resultados ni incidentes.
+
+#### 082 - Presentación profesional
+
+**Pregunta:** cuéntame tu trayectoria y experiencia en integraciones en aproximadamente dos minutos.
+
+**Respuesta del participante:** más de 20 años en desarrollo, integración y modernización, tanto en roles de desarrollo como de liderazgo; sectores salud, RRHH, banca y logística. Nissan Argentina: repositorio centralizado y trazabilidad de vehículos desde compra hasta recepción en concesionario con Integration Suite, CAP y HANA. Ultramar: modernización portal de pagos, migración a IaaS, desacoplamiento de presentación y lógica, Oracle a SQL Server y eliminación de InterSystems Ensemble en favor de API; declaró reducción de costos y mencionó Clean Architecture, SOLID y POO. Tecsal: coordinación de mantenimiento evolutivo SIS/RIS para más de 30 clientes e integraciones clínicas y administrativas. Motivación por integración, arquitectura desacoplada, ecosistema SAP y liderazgo.
+
+**Evaluación:** muy buen contenido; pertinencia de los tres ejemplos y motivación. Reforzar capacidad de síntesis. No se midió duración oral. La denominación de título del CV.md es Ingeniero en Computación; en la respuesta escrita utilizó «ingeniero en Informática». Usar la denominación oficial confirmada y no afirmar Clean Architecture en Ultramar sin confirmar su aplicación efectiva. La reducción de costos es declarada, sin métricas verificadas.
+
+**Presentación de repaso sugerida (conservar Q063 como antecedente):**
+
+> Soy ingeniero en Computación de la Universidad de La Serena, con más de 20 años de trayectoria en desarrollo de sistemas, integración empresarial y modernización de aplicaciones, desempeñándome tanto en roles de desarrollo como de liderazgo técnico. He trabajado en salud, banca, recursos humanos y logística.
+>
+> Destacaría tres proyectos. En Nissan Argentina participé en una solución de integración de información logística con SAP Integration Suite, SAP CAP y SAP HANA, para centralizar información y apoyar la trazabilidad de vehículos hasta su recepción en concesionarios.
+>
+> En Ultramar lideré técnicamente la modernización del portal de pagos, migrando a infraestructura cloud IaaS, desacoplando lógica de negocio y presentación, y reemplazando tecnologías para optimizar costos operacionales.
+>
+> En mi último trabajo coordiné al equipo encargado del mantenimiento evolutivo de un SIS/RIS para más de 30 clientes, liderando integraciones clínicas y administrativas.
+>
+> Me motiva este cargo porque combina integración de sistemas, modernización de soluciones y liderazgo técnico, y me permite continuar desarrollándome en el ecosistema SAP.
+
+**Anclas:** trayectoria → Nissan → Ultramar → Tecsal → motivación. Hablar con naturalidad, escuchar y permitir preguntas; no memorizar un discurso ni agregar resultados no acreditados.
+
+#### 083 - Experiencia y brechas SAP / datos
+
+**Pregunta:** ¿qué nivel de experiencia tienes con S/4HANA, Integration Suite, Datasphere y Power BI?
+
+**Respuesta:** el participante solicitó ayuda por disponibilidad de tiempo; se preparó una formulación asistida basada en Q064 y Q067. No fue reevaluada autónomamente.
+
+> Mi experiencia práctica en SAP se concentra principalmente en SAP BTP, Integration Suite, CAP y HANA, tecnologías con las que trabajé en Nissan Argentina. Respecto de S/4HANA, conozco conceptualmente mecanismos de integración como BAPI, IDoc y OData, aunque no tengo experiencia directa implementando integraciones con ese ERP. En Datasphere y Power BI tengo conocimiento conceptual, no experiencia de implementación especializada. Sí cuento con experiencia en ETL, integración de datos, modelamiento dimensional e inteligencia de negocios. Aprovecharía esa base, documentación, especialistas y pruebas de concepto para adquirir progresivamente experiencia en las herramientas.
+
+Distinguir experiencia real, laboratorio y conocimiento conceptual; no presentarse como especialista funcional SAP ni como desarrollador Power BI.
+
+#### 084 - Fortalezas y aspecto por mejorar
+
+**Actividad:** se recuperó la respuesta preparada en Q069, no una nueva respuesta evaluada autónomamente.
+
+> Mi principal fortaleza es mi capacidad de adaptación a nuevos equipos y tecnologías. Soy analítico: me gusta investigar problemas, comprender sus causas y buscar soluciones. Como aspecto a mejorar, estoy trabajando en una comunicación más proactiva al incorporarme a nuevos equipos, para facilitar la confianza y la colaboración.
+
+### 21. Bloque 3 - Preguntas al entrevistador (M13.09)
+
+Preguntas preparadas; formular las pertinentes según lo que ya haya explicado el entrevistador:
+
+1. ¿Cuáles son los principales desafíos técnicos que esperan que resuelva la persona que asuma este cargo?
+2. ¿Cómo está conformado actualmente el equipo de integraciones y cómo se relaciona con las áreas de arquitectura y negocio?
+3. ¿Qué tecnologías tienen actualmente implementadas y cuáles forman parte de su planificación futura?
+4. **¿Qué esperan de la persona que asuma este cargo durante los primeros tres a seis meses?**
+
+La última formulación fue propuesta por el participante y adoptada como pregunta de cierre. No suponer respuestas, aplicaciones productivas ni procesos internos.
+
+### 22. Guía de apoyo para la entrevista online
+
+Usar una sola hoja o ventana cercana a la cámara, con anclas y espacio de notas, no respuestas para leer.
+
+- **Presentación:** Universidad de La Serena; más de 20 años; Nissan (BTP/CPI/CAP/HANA y trazabilidad), Ultramar (modernización, desacoplamiento, costos), Tecsal (SIS/RIS, más de 30 clientes, liderazgo); motivación integración + diseño + liderazgo.
+- **Técnico:** Integration Suite (orquestación, transformación, enrutamiento); API Management (gobierno, seguridad, cuotas, monitorización); S/4HANA (BAPI, IDoc, OData); EIP (Request-Reply, JMS, idempotencia); Datasphere (federación, replicación, semántica); Power BI (Import, DirectQuery, RLS); seguridad (OAuth 2.0, JWT, mTLS); incidentes (comunicación, mitigación, rollback, reconciliación, RCA); CI/CD (pruebas, aprobación, despliegue).
+- **Liderazgo:** escucha, estándares de arquitectura, colaboración, negociación, evaluación de riesgos, deuda técnica y continuidad.
+- **Fortalezas/brechas:** adaptabilidad, análisis, aprendizaje; comunicación proactiva; separar experiencia productiva, laboratorio y conocimiento conceptual.
+- **Preguntas:** usar la selección de §21.
+- **Notas:** desafíos, equipo, tecnologías, expectativas, próximas etapas. Pedir un momento para anotar si conviene.
+- **Preparación del espacio:** videollamada y anclas cerca de la cámara; CV y descriptor en pantalla secundaria si resulta cómodo; cerrar notificaciones y ventanas innecesarias. Mantener contacto visual y respuestas naturales.
+
+### 23. Cierre de sesión 004
+
+**Cerrada con aprobación del participante.** Objetivo de preparación inmediata alcanzado. Q071–084 trabajadas (14 preguntas numeradas); acumulado Q001–084, además de complementos previos. Mantener las rectificaciones de Q073, Q079, el segundo intento Q075 y la experiencia RabbitMQ declarada en Q078. Q077 y Q078 fueron asistidas; Q083 y Q084 se prepararon con ayuda debido al tiempo. No se realizaron laboratorios, ni se evaluaron voz, comunicación no verbal, tiempo real de respuesta ni desempeño ante entrevistador.
+
+| Dimensión | Evaluación cualitativa de la sesión |
+|---|---|
+| Razonamiento técnico | Bueno; separación de responsabilidades, patrones, idempotencia y justificación de decisiones. |
+| Liderazgo y gobierno | Bueno; estándares, colaboración, negociación e incidentes. |
+| Conocimiento SAP y BI | Heterogéneo; conceptos y escenarios repasados, práctica específica pendiente. |
+| Comunicación escrita | Buena; reforzar síntesis y precisión; guías asistidas no acreditan desempeño autónomo. |
+| Transparencia profesional | Buena; distingue límites y experiencia transferible. |
+| Comunicación verbal y práctica | No evaluadas. |
+
+Proponer consolidación posterior de S/4HANA, iFlows/adaptadores, Datasphere, Power BI (DAX/RLS), API Management, Azure/CI/CD y comunicación. No alterar los niveles globales de dominio sin evidencia adicional.
+
+**Siguiente actividad:** entrevista Megacentro (21 de diciembre a las 16:30, pendiente al corte). Sesión 005: retrospectiva de preguntas reales, dificultades, percepción, aprendizaje y planificación consensuada de etapa 2, con independencia del resultado. El caso real STAR y el ensayo oral evaluado siguen pendientes; M00 continúa abierto. No anticipar el resultado de la selección.
